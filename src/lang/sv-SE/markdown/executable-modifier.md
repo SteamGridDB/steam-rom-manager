@@ -1,23 +1,23 @@
-# Executable modifier `[supports variables]`{.noWrap}
+# Modifierare för körbar fil `[stöder variabler]`{.noWrap}
 
-Defaults to `"${exePath}"`{.noWrap} if unset. This field can be used to prepend or append desired characters to the executable which will be added to the Steam shortcut's `Target` property. For example, given that `${exePath}`{.noWrap} is `C:\RetroArch\retroarch.exe`, you could start `Retroarch` minimized by setting the `Executable Modifier` "cmd" to:
+Standardvärdet är `"${exePath}"`{.noWrap} om fältet lämnas tomt. Här kan du lägga till tecken före eller efter den körbara filens sökväg i Steam-genvägens fält `Mål`. Om `${exePath}`{.noWrap} är `C:\RetroArch\retroarch.exe` kan du till exempel starta `Retroarch` minimerat genom att ange följande kommando i fältet `Modifierare för körbar fil`:
 
 ```
 "cmd" /k start /min "${exePath}"
 ```
 
-In this case the `Target` property would begin with:
+Då börjar fältet `Mål` med:
 
 ```
 "cmd" /k start /min "C:\RetroArch\retroarch.exe"
 ```
 
-followed by whatever launch arguments you choose in the `Command Line Arguments` field.
+Därefter följer de startargument du anger i fältet `Kommandoradsargument`.
 
-You can use any other variable to construct the final executable.
+Du kan även använda andra variabler för att ange hur den körbara filen ska startas.
 
-This setting influences Steam's APP ID.
+Inställningen påverkar Steams app-id.
 
-## Shortcut Passthrough
+## Följ genvägar
 
-If you enable `Follow .lnk/.desktop to destination` and the glob search finds a `.lnk` or `.desktop` file, ie a shortcut, then the `${filePath}` variable will contain the target of the shortcut rather than the path to the shortcut. If you would like to add executable arguments either add them to the target of the shortcut or use the `Command Line Arguments` field in the parser.
+Om du aktiverar `Följ .lnk- och .desktop-filer till målet` och globmönstret matchar en `.lnk`- eller `.desktop`-fil, alltså en genväg, innehåller variabeln `${filePath}` sökvägen till genvägens mål i stället för till själva genvägen. Om du vill ange startargument kan du lägga till dem i genvägens mål eller i tolkens fält `Kommandoradsargument`.
