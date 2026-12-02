@@ -1,11 +1,11 @@
-# UWP Parser Specific Inputs
+# Inställningar för UWP-tolken
 
-## Games directory
+## Spelmapp
 
-UWP apps are supposed to say if they are games or apps, and this is not always correct. To remediate this, it's useful to say where you're installing your games to only scan for those UWP apps. Defaults to `C:\XboxGames`.
+UWP-program anger själva om de är spel eller andra program, men uppgiften stämmer inte alltid. Ange därför den mapp där du installerar spelen så att SRM bara söker efter UWP-program där. Standardmappen är `C:\XboxGames`.
 
-Set it to `C:\Program Files\WindowsApps` to grab all UWP applications -- you'll have to remove unwanted ones by hand.
+Ange `C:\Program Files\WindowsApps` om du vill hitta alla UWP-program. Då får du själv ta bort de program som du inte vill ha med.
 
-## Launch as UWP or from GameLaunchHelper.exe
+## Starta som UWP-program eller via GameLaunchHelper.exe
 
-Gamepass games can be launched both ways, although UWP is preferred.
+Game Pass-spel kan startas på båda sätten. UWP rekommenderas.
