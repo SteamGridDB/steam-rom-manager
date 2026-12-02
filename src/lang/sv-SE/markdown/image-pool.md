@@ -1,5 +1,5 @@
-# Artwork pool `[supports variables]`{.noWrap}
+# Bildpool `[stöder variabler]`{.noWrap}
 
-Defaults to `${fuzzyTitle}`{.noWrap} if field is unset.
+Om fältet är tomt används `${fuzzyTitle}`{.noWrap}.
 
-This field is used to allow games from different parsers to share the same images (i.e. the same "image pool") if they have the same title. If you want different parsers not to share images for games with the same title, just set this field to something unique, for example `${fuzzyTitle} SNES`{.noWrap} or `${fuzzyTitle} ${parserTitle}`{.noWrap}.
+Fältet anger vilka bilder som ska användas. Spel med samma titel kan dela bilder (en ”bildpool”) även när de kommer från olika tolkar. Om spel med samma titel ska ha olika bilder i olika tolkar kan du ge fältet ett unikt värde, till exempel `${fuzzyTitle} SNES`{.noWrap} eller `${fuzzyTitle} ${parserTitle}`{.noWrap}.
