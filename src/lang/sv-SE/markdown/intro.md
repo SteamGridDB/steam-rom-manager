@@ -1,15 +1,15 @@
-# Welcome to parser configuration!
+# Ställ in en tolk
 
-Configuring a parser might look overwhelming at first, but it is easier than you think. If you are lost, click on <span class="infoIcon" style="top: 0.15em;"></span> near option label to see related information which might be useful for you.
+Det kan se komplicerat ut att ställa in en tolk första gången, men det är lättare än det verkar. Om du är osäker kan du klicka på <span class="infoIcon" style="top: 0.15em;"></span> bredvid en inställning för att läsa mer om den.
 
-Also, don't forget to check FAQ. If you still got questions about setting up configuration, visit our official SRM group at [Steam](http://steamcommunity.com/groups/steamrommanager) or our official [Discord](https://discord.gg/bnSVJrz) group.
+Du kan också läsa avsnittet med vanliga frågor. Om du fortfarande undrar hur du ska ställa in tolken kan du fråga i SRM:s officiella grupp på [Steam](http://steamcommunity.com/groups/steamrommanager) eller på vår [Discord-server](https://discord.gg/bnSVJrz).
 
-## Configuration color code
+## Färger för tolkinställningar
 
-After saving parser configuration, **1** of **3** colors will be shown next to its title:
+När du sparar tolkinställningarna visas **en** av **tre** färger bredvid tolkens namn:
 
-<span style="margin-bottom: 0.05em;display: inline-block;border-radius: 50%;width: 0.5em;height: 0.5em;background-color: var(--color-nav-link-enabled)"></span> -- Enabled configuration. This configuration will be used when generating a list in **Add Games** page.
+<span style="margin-bottom: 0.05em;display: inline-block;border-radius: 50%;width: 0.5em;height: 0.5em;background-color: var(--color-nav-link-enabled)"></span> – Tolken är aktiverad. De här inställningarna används när du skapar en lista på sidan **Lägg till spel**.
 
-<span style="margin-bottom: 0.05em;display: inline-block;border-radius: 50%;width: 0.5em;height: 0.5em;background-color: var(--color-nav-link-unsaved)"></span> -- Unsaved changes. This configuration will not be used when generating a list in **Add Games** page, however earlier **saved** version will be used instead.
+<span style="margin-bottom: 0.05em;display: inline-block;border-radius: 50%;width: 0.5em;height: 0.5em;background-color: var(--color-nav-link-unsaved)"></span> – Det finns osparade ändringar. Ändringarna används inte när du skapar en lista på sidan **Lägg till spel**. Den senast **sparade** versionen används.
 
-<span style="margin-bottom: 0.05em;display: inline-block;border-radius: 50%;width: 0.5em;height: 0.5em;background-color: var(--color-nav-link-disabled)"></span> -- Disabled configuration. This configuration will not be used when generating a list in **Add Games** page.
+<span style="margin-bottom: 0.05em;display: inline-block;border-radius: 50%;width: 0.5em;height: 0.5em;background-color: var(--color-nav-link-disabled)"></span> – Tolken är inaktiverad. De här inställningarna används inte när du skapar en lista på sidan **Lägg till spel**.
