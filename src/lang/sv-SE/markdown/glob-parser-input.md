@@ -1,21 +1,21 @@
-# Glob Parser Specific Inputs
+# Inställningar för globtolken
 
-## User's glob
+## Eget globmönster
 
-This is where you create your glob for extracting title from file path. Please read all of [special glob characters](#special-glob-characters) if you don't know how to construct a glob.
+Ange det globmönster som ska användas för att hämta titeln ur sökvägen. Om du är osäker på hur man skriver ett globmönster kan du läsa avsnittet om [specialtecken i globmönster](#special-glob-characters).
 
-## Hur funkar det?
+## Hur fungerar det?
 
-In addition to special glob characters, glob parser requires you to enter `${title}`{.noWrap} variable. Parser will locate it's position inside your  **glob**, for example:
+Utöver globmönstrets specialtecken måste du ange variabeln `${title}`{.noWrap}. Tolken letar upp variabelns position i ditt **globmönster**. Exempel:
 
-| User's glob            | Position                    |
-| ---------------------- | --------------------------- |
-| `${title}/*/*.txt`     | First level from the left   |
-| `{*,*/*}/${title}.txt` | First level from the right  |
-| `**/${title}/*.txt`    | Second level from the right |
+| Eget globmönster       | Position                  |
+| ---------------------- | ------------------------- |
+| `${title}/*/*.txt`     | Första nivån från vänster |
+| `{*,*/*}/${title}.txt` | Första nivån från höger   |
+| `**/${title}/*.txt`    | Andra nivån från höger    |
 
-After acquiring `${title}`{.noWrap} position, `${title}`{.noWrap} will be replaced with a wildcard `*`.
+När tolken har hittat positionen för `${title}`{.noWrap} ersätter den `${title}`{.noWrap} med jokertecknet `*`.
 
 ## Begränsningar
 
-Position extraction comes with some limitations -- glob is invalid if position can not be extracted. Most of the time you will be warned about what you can't do, however, if you find a combination that is allowed, but produces incorrect titles please make an issue at [github](https://github.com/FrogTheFrog/steam-rom-manager/issues).
+Om tolken inte kan avgöra variabelns position är globmönstret ogiltigt. Oftast får du en varning om något är ogiltigt. Om du hittar en kombination som godtas men ger fel titlar får du gärna rapportera det på [GitHub](https://github.com/FrogTheFrog/steam-rom-manager/issues).
