@@ -1,19 +1,19 @@
-# Fuzzy matching
+# Ungefärlig matchning
 
-Fuzzy (natural) matching will be done against the tittle list provided by [SteamGridDB](http://www.steamgriddb.com/). It will try to fill in missing characters for titles which will increase probability for finding images.
+Vid ungefärlig matchning jämförs titlarna med titellistan från [SteamGridDB](http://www.steamgriddb.com/). SRM försöker fylla i tecken som saknas i titlarna så att det blir lättare att hitta bilder.
 
-Fuzzy titles are available as title modifiers via `${fuzzyTitle}`. Currently fuzzy matching is only enabled for `ROM Parsers` and `Manual Parsers`.
+Du kan använda den matchade titeln i en titelmodifierare med `${fuzzyTitle}`. För närvarande kan bara `ROM-tolkar` och `manuella tolkar` använda ungefärlig matchning.
 
-It is possible, that `false` matching might occur for titles that are not in the list. If you encounter missing titles, feel free to post an issue on [github](https://github.com/FrogTheFrog/steam-rom-manager/issues).
+Titlar som saknas i listan kan få en `felaktig` träff. Rapportera gärna titlar som saknas på [GitHub](https://github.com/FrogTheFrog/steam-rom-manager/issues).
 
-## Replace diacritic characters
+## Ersätt bokstäver som har diakritiska tecken
 
-Replaces diacritic characters to their latin equivalent: `Ą` -> `A`, `Ę` -> `E`, `Ė` -> `E`, etc. Might improve the matching ability of fuzzy matcher.
+Ersätter bokstäver med diakritiska tecken med motsvarande grundbokstav, till exempel `Ą` -> `A`, `Ę` -> `E` och `Ė` -> `E`. Det kan göra det lättare att hitta rätt titel.
 
-## Aggressive matching
+## Aggressiv matchning
 
-When enabled, fuzzy matcher will remove all characters except for `a-zA-Z0-9 ()[]` and will replace `_` with space. This should improve the matching ability of fuzzy matcher.
+När alternativet är aktiverat tar SRM bort alla tecken utom `a-zA-Z0-9 ()[]` och ersätter `_` med mellanslag. Det bör göra det lättare att hitta rätt titel.
 
-## Remove (...) and [...] brackets
+## Ta bort parenteser och hakparenteser med innehåll
 
-When enabled, fuzzy matcher will remove all `(...)`{.noWrap} and `[...]`{.noWrap} together with their content. Useful for titles with `[USA]`{.noWrap}, `[JPN]`{.noWrap} and etc., as they prevent from matching titles correctly.
+När alternativet är aktiverat tar SRM bort alla `(...)`{.noWrap} och `[...]`{.noWrap} tillsammans med innehållet. Det är användbart när en titel innehåller exempelvis `[USA]`{.noWrap} eller `[JPN]`{.noWrap}, eftersom sådana tillägg kan hindra SRM från att hitta rätt titel.
