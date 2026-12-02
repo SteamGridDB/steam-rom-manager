@@ -1,5 +1,5 @@
-# Glob Parser
+# Globtolk
 
-A glob based path parser used to extract title from a file path.
+Tolken använder ett globmönster för att hämta en titel ur en sökväg.
 
-If your ROMs Directory (eg. `D:\ROMS`) contains `Donkey Kong.gba`,`Super Mario.gba`, and `Sonic.gba` then the glob `${title}.gba` will find titles `Donkey Kong`, `Super Mario`, and `Sonic`.
+Om din ROM-mapp (till exempel `D:\ROMS`) innehåller `Donkey Kong.gba`, `Super Mario.gba` och `Sonic.gba` hittar globmönstret `${title}.gba` titlarna `Donkey Kong`, `Super Mario` och `Sonic`.
