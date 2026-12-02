@@ -1,5 +1,5 @@
-# Quiver Launcher Parser Specific Inputs
+# Inställningar för Quiver Launcher-tolken
 
-## Quiver Launcher Directory
+## Mapp för Quiver Launcher
 
-The folder that contains Quiver Launcher's `apps.json` and `settings.json`. On Windows, this is the folder containing `QuiverLauncher.exe`, not its `current` subfolder.
+Mappen som innehåller Quiver Launchers filer `apps.json` och `settings.json`. På Windows väljer du mappen som innehåller `QuiverLauncher.exe`. Undermappen `current` ligger en nivå för långt ner.
