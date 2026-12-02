@@ -1,113 +1,113 @@
-# Frequently asked questions
+# Vanliga frågor
 
-Read this if you're still having trouble with configuration. For most examples the following will be used unless specified otherwise:
+Här hittar du hjälp om du har problem med inställningarna. Om inget annat anges används följande mapp och filer i exemplen:
 
-|                    |                                            |
-| ------------------ | ------------------------------------------ |
-| **ROMs directory** | `C:/ROMs`                                  |
-| **Fil1**           | `C:/ROMs/Kingdom Hearts/game.iso`          |
-| **Fil2**           | `C:/ROMs/Kingdom Hearts II/rom.iso`        |
-| **Fil3**           | `C:/ROMs/dir1/dir2/dir3/Metroid [USA].nes` |
-| **Fil4**           | `C:/ROMs/dir1/dir2/dir3/save.sav`          |
-| **Fil5**           | `C:/ROMs/dir1/dir2/Dragon Quest IV.NES`    |
-| **Fil6**           | `C:/ROMs/dir1/dir2/save.sav`               |
+|              |                                            |
+| ------------ | ------------------------------------------ |
+| **ROM-mapp** | `C:/ROMs`                                  |
+| **Fil 1**    | `C:/ROMs/Kingdom Hearts/game.iso`          |
+| **Fil 2**    | `C:/ROMs/Kingdom Hearts II/rom.iso`        |
+| **Fil 3**    | `C:/ROMs/dir1/dir2/dir3/Metroid [USA].nes` |
+| **Fil 4**    | `C:/ROMs/dir1/dir2/dir3/save.sav`          |
+| **Fil 5**    | `C:/ROMs/dir1/dir2/Dragon Quest IV.NES`    |
+| **Fil 6**    | `C:/ROMs/dir1/dir2/save.sav`               |
 
-## So, how do I setup user's glob?
+## Hur anger jag ett eget globmönster?
 
-First, let's analyze **File1**. Its full path is `C:/ROMs/Kingdom Hearts/game.iso`. Since our **ROMs directory** is `C:/ROMs`, we can just remove it from **File1**'s path.
+Vi börjar med **fil 1**. Den fullständiga sökvägen är `C:/ROMs/Kingdom Hearts/game.iso`. Eftersom **ROM-mappen** är `C:/ROMs` kan vi ta bort den delen av sökvägen till **fil 1**.
 
-We end up with `Kingdom Hearts/game.iso`. It obvious for us that `Kingdom Hearts` is the title, however parser is dumber than you -- you must specify path portion which contains the title by replacing `Kingdom Hearts` with `${title}`.
+Då återstår `Kingdom Hearts/game.iso`. Vi ser direkt att `Kingdom Hearts` är spelets titel. För att tolken ska veta vilken del av sökvägen som innehåller titeln ersätter vi `Kingdom Hearts` med `${title}`.
 
-Again, we end up with `${title}/game.iso`, but we also want **File2**, because it is for the same emulator. **File1** is `game.iso` and **File2** is `rom.iso`. Vad händer nu?
+Då får vi `${title}/game.iso`. Vi vill också ta med **fil 2** eftersom den använder samma emulator. **Fil 1** heter `game.iso` och **fil 2** heter `rom.iso`. Hur gör vi då?
 
-Remember wild cards? They allow us to discard information that does not really matter. In this case we don't care if it is `game` or `rom`, we want both to be matched. That's why we replace them with `*`. This is the final glob for both **File1** and **File2**:
+Minns du jokertecknen? Med dem kan vi bortse från de delar av filnamnet som saknar betydelse. I det här fallet spelar det ingen roll om filnamnet börjar med `game` eller `rom`. Vi vill hitta båda. Därför ersätter vi den delen med `*`. Det här mönstret matchar både **fil 1** och **fil 2**:
 
 ```
 ${title}/*.iso
 ```
 
-Using similar logic we can produce glob for **File3**:
+På samma sätt kan vi ta fram ett mönster för **fil 3**:
 
 ```
 */*/*/${title}.nes
 ```
 
-## How to deal with multi-leveled directories?
+## Hur hanterar jag mappar på olika nivåer?
 
-This time we want **File3** and **File5** (both have different extensions, read next section on what to do about it as for now we will use `*` to ignore extension). Notice that **File3** has `3` subdirectories while  **File5** has `2`. Vad händer nu?
+Nu vill vi hitta **fil 3** och **fil 5**. Filändelserna skiljer sig åt. Tills vidare använder vi `*` för att bortse från filändelsen. I nästa avsnitt ser du hur du kan begränsa sökningen till vissa filändelser. Lägg märke till att **fil 3** ligger `3` mappnivåer ned och **fil 5** ligger `2` nivåer ned. Hur gör vi då?
 
-Now we can use a globstar and that's it!
+Med en dubbel asterisk (globstar) kan vi matcha valfritt antal mappnivåer:
 ```
 **/${title}.*
 ```
-Is it really that simple? **NO!** Globstar will have some impact in parser's performance if there are many subdirectories with thousands of files each. Globstar will make sure that parser check every file it can find. User once reported that parsing took ~10 minutes when he used globstars everywhere.
+Är det verkligen så enkelt? **Nej!** En dubbel asterisk kan göra sökningen långsammare om det finns många undermappar med tusentals filer i varje. Med en dubbel asterisk kontrollerar tolken varje fil den hittar. En användare berättade att sökningen tog ungefär tio minuter när han använde dubbla asterisker överallt.
 
-A recommended solution is to use braced sets. They can make multiple globs out of `1` glob. If we write a glob like this:
+Vi rekommenderar att du i stället anger alternativ inom klammerparenteser. Då kan `1` mönster utvecklas till flera. Om vi skriver mönstret så här:
 
 ```
 {*,*/*}/*/${title}.*
 ```
 
-we will get `2` globs:
+får vi `2` mönster:
 
 ```
 */*/${title}.*
 */*/*/${title}.*
 ```
 
-These `2` globs both satisfy our files, **File3** and **File5**.
+De här `2` mönstren täcker tillsammans både **fil 3** och **fil 5**.
 
-## How to limit file extensions?
+## Hur begränsar jag sökningen till vissa filändelser?
 
-Let's say we use glob from previous example:
+Vi utgår från mönstret i föregående exempel:
 
 ```
 {*,*/*}/*/${title}.*
 ```
 
-We will end up with 4 files: **File3**, **File4**, **File5** and **File6**. Now, we don't need **File4** and **File6**. Normally we could set glob to:
+Då hittar vi fyra filer: **fil 3**, **fil 4**, **fil 5** och **fil 6**. Vi vill dock inte ha med **fil 4** och **fil 6**. Vi skulle kunna skriva mönstret så här:
 
 ```
 {*,*/*}/*/${title}.nes
 ```
 
-but then we will end up only with **File3**, because `nes` is not equal to `NES` -- parser is case sensitive. There are two ways to solve this problem using extended glob matcher.
+men då hittar vi bara **fil 3**. Tolken skiljer på stora och små bokstäver, så `nes` och `NES` är olika filändelser. Med utökade globmönster finns två sätt att lösa det här.
 
-### Exclude `sav` extension
+### Uteslut filändelsen `sav`
 
-Extended glob matcher `!(...)` allows us to exclude stuff. Simply write glob like this:
+Med det utökade mönstret `!(...)` kan vi utesluta träffar. Skriv mönstret så här:
 
 ```
 {*,*/*}/*/${title}.!(sav)
 ```
 
-and files with `sav` extension will be excluded.
+Då utesluts filer med filändelsen `sav`.
 
-### Check for multiple extensions
+### Sök efter flera filändelser
 
-Extended glob matcher `@(...)` allows us to match multiple things. Simply write glob like this:
+Med det utökade mönstret `@(...)` kan vi ange flera alternativ. Skriv mönstret så här:
 
 ```
 {*,*/*}/*/${title}.@(nes|NES)
 ```
 
-and only files with `nes` and `NES` will be matched. If you're feeling fancy or if you have files with extensions `nes`, `NES`, `neS`, `nEs`, `Nes` and etc., you need a glob that uses character range:
+Då hittas bara filer med filändelsen `nes` eller `NES`. Om du har filändelser som `nes`, `NES`, `neS`, `nEs` och `Nes` kan du använda teckenklasser:
 
 ```
 {*,*/*}/*/${title}.@([nN][eE][sS])
 ```
 
-Now parser can match any combination and is effectively case-insensitive. Technically, the following glob will work too, but the one above looks better.
+Då hittar tolken alla kombinationer av stora och små bokstäver. Följande mönster fungerar också, men det föregående är lättare att läsa.
 
 ```
 {*,*/*}/*/${title}.[nN][eE][sS]
 ```
 
 ## Felsökning
-* Please ensure that steam is actually closed before saving your app list.
+* Kontrollera att Steam är helt avslutat innan du sparar programlistan.
 
-* One common issue Steam ROM Manager runs into is the presence of old steam directories from people who logged into steam in your computer before the New Library Update. This can cause Steam ROM Manager to fail in unpredictable ways, as it tries to access directories whose structure has changed. In order to get around this, use the [User Accounts](#user-accounts) field to specify which accounts you actually want to use Steam ROM Manager with.
+* Ett vanligt problem är att det finns kvar gamla Steam-mappar för personer som loggade in på datorn innan Steam fick sitt nya bibliotek. Steam ROM Manager kan då stöta på oväntade fel eftersom mappstrukturen har ändrats. Du kan komma runt problemet genom att ange vilka konton du vill använda med Steam ROM Manager i fältet [Användarkonton](#user-accounts).
 
-## The Discord
+## Hjälp på Discord
 
-For further help, please see our [Discord](https://discord.gg/bnSVJrz).
+Du kan få mer hjälp på vår [Discord-server](https://discord.gg/bnSVJrz).
