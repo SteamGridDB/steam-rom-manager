@@ -1,3 +1,3 @@
-# What is glob?
+# Vad är ett globmönster?
 
-Glob is a pattern that describes a file path using wildcards. For example, `*.txt` will match any file that ends with a `.txt` extension. In addition to normal wildcards, other **special** characters can be used to specify a more complex patterns making glob based parser a powerful tool for retrieving files.
+Ett globmönster beskriver en sökväg med hjälp av jokertecken. Exempelvis matchar `*.txt` alla filer med ändelsen `.txt`. Förutom vanliga jokertecken kan du använda andra **specialtecken** för att skapa mer avancerade mönster. På så sätt kan en globbaserad tolk hitta filer som uppfyller flera villkor.
