@@ -1,5 +1,5 @@
-# Battle.net Parser Specific Inputs
+# Inställningar för Battle.net-tolken
 
-## Battle.net.exe Path Override
+## Annan sökväg till Battle.net.exe
 
-By default Steam ROM Manager assumes your `Battle.net` executable is located at `C:\Program Files (x86)\Battle.net\Battle.net.exe`. This field allows you to override that if your `Battle.net` is installed elsewhere.
+Som standard förutsätter Steam ROM Manager att den körbara filen för `Battle.net` finns i `C:\Program Files (x86)\Battle.net\Battle.net.exe`. Om du har installerat `Battle.net` någon annanstans kan du ange sökvägen här.
