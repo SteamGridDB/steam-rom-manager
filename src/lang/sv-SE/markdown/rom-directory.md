@@ -1,3 +1,3 @@
-# ROMs directory `[supports env variables]`
+# ROM-mapp `[stöder miljövariabler]`
 
-Starting directory for game or app files.
+Mappen där tolken börjar söka efter spel- eller programfiler.
