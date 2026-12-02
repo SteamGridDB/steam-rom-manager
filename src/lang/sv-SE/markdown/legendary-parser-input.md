@@ -1,17 +1,17 @@
-# Legendary Parser Specific Inputs
+# Inställningar för Legendary-tolken
 
-## Legendary Path Override
+## Annan sökväg till Legendary
 
-By default Steam ROM Manager uses `(Get-Command legendary).Path` on Windows and `which legendary` on Linux and Mac to determine the location of your Legendary executable. This field allows you to override that path.
+Som standard söker Steam ROM Manager efter Legendarys körbara fil med `(Get-Command legendary).Path` på Windows och `which legendary` på Linux och Mac. Här kan du ange en annan sökväg.
 
-Specifying the correct location of the Legendary executable is only necessary if you enable launch via Legendary (see below), as otherwise SRM has no need of the location of Legendary's executable.
+SRM behöver bara hitta Legendarys körbara fil om du har valt att starta spel via Legendary (se nedan).
 
-## Legendary `installed.json` Path Override
+## Annan sökväg till Legendarys `installed.json`
 
-Most users shouldn't use this, as they use the standard `Legendary` installation where installed games manifest will be located at `~/.config/legendary/installed.json`.
+De flesta kan lämna fältet tomt. I en standardinstallation av `Legendary` finns listan över installerade spel i `~/.config/legendary/installed.json`.
 
-If, however, for some reason your installed games manifest is located in a non-typical location then you can specify the correct manifest path here.
+Om listan över installerade spel finns någon annanstans kan du ange sökvägen till den här.
 
-## Launch via Legendary `[Recommend enabled]`
+## Starta via Legendary `[bör vara aktiverat]`
 
-What it sounds like, this toggle determines whether games launch via Legendary or directly. Launching via Legendary provides access to Epic's online services.
+Här väljer du om spelen ska startas via Legendary eller direkt. När spelen startas via Legendary får de tillgång till Epics onlinetjänster.
