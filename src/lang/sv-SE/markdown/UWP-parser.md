@@ -1,7 +1,7 @@
-# UWP Games Parser
+# Tolk för UWP-spel
 
-This parser imports `UWP` games in your Windows OS, having a games library path as reference. Useful for PC gamepass!
+Den här tolken importerar `UWP`-spel i Windows utifrån sökvägen till ditt spelbibliotek. Användbart för PC Game Pass!
 
 ## Kompatibilitet
 
-This parser should only work on `Windows 10` and `Windows 11`.
+Tolken förväntas bara fungera på `Windows 10` och `Windows 11`.
