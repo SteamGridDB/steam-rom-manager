@@ -1,5 +1,5 @@
-# Parser type
+# Tolktyp
 
-Select a parser which will be used to do parsing. Once the parser is selected, you'll see more detailed information.
+Välj vilken tolk som ska användas. När du har valt en tolk visas mer information om den.
 
-**Configurations without parser types will not save, and will not be reloaded if you exit out of SRM.**
+**Inställningar utan tolktyp sparas inte. Om du avslutar SRM finns de därför inte kvar nästa gång du startar programmet.**
