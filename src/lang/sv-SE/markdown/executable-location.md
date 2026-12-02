@@ -1,13 +1,13 @@
-# Executable `[supports env variables]`
+# Körbar fil `[stöder miljövariabler]`
 
-Path to emulator's executable. Can be a file or any valid system path.
+Sökväg till emulatorns körbara fil. Du kan ange en fil eller en annan giltig sökväg på systemet.
 
-## Why optional?
+## Varför är fältet valfritt?
 
-In some cases you might want to run game from a some kind batch file which will also automatically run the emulator itself. If that is the case, then providing executable is unnecessary.
+Ibland kanske du vill starta spelet med ett skript som även startar emulatorn automatiskt. Då behöver du inte ange någon separat körbar fil.
 
-The final shortcut will just be `"${filePath}" --command-line-args`.
+Den färdiga genvägen blir då `"${filePath}" --command-line-args`.
 
-### So, how do I add files to Steam without default executable?
+### Hur lägger jag till filer i Steam utan att ange en körbar fil?
 
-All files retrieved by a parser will be treated as executables instead.
+Varje fil som tolken hittar används då som körbar fil.
