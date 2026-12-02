@@ -1,13 +1,13 @@
-# Steam category`{.noWrap}
+# `Steam-kategori`{.noWrap}
 
-Hit the little plus sign to add your first category.
+Klicka på det lilla plustecknet för att lägga till din första kategori.
 
-This how "WII" category will look like in Steam:
+Så här ser kategorin ”WII” ut i Steam:
 
-![steamCategory](../../../assets/images/category-example.png)
+![Steam-kategori](../../../assets/images/category-example.png)
 
-## Emojis and non-Standard Unicode Characters
+## Emojier och andra Unicode-tecken
 
-Please not that this field works just fine with emojis like `🎮` work just fine in category names.
+Du kan använda emojier som `🎮` i kategorinamn.
 
-You can find a list of them here: [https://copychar.cc/](https://copychar.cc/)
+Här finns en lista med tecken att kopiera: [https://copychar.cc/](https://copychar.cc/)
