@@ -1,18 +1,18 @@
-# Title from custom variable
+# Titel från egen variabel
 
-Allows one to overwrite the extracted title with a custom variable, pulled from the `json` files described below. This happens right after title extraction, meaning that the new title can be used for fuzzy matching and so on. Groups and variables themselves are **case-sensitive**, unless case-insesitive variable option is enabled.
+Du kan ersätta den extraherade titeln med värdet på en anpassad variabel från de `json`-filer som beskrivs nedan. Titeln ersätts direkt efter extraheringen. Den nya titeln kan därför användas vid exempelvis ungefärlig matchning. Namnen på grupper och variabler är **skiftlägeskänsliga** om du inte har aktiverat alternativet för skiftlägesokänsliga variabler.
 
-Title matching is limited to specific groups of custom variables. For example, this is how you specify groups "FBN" and "PSN":
+Titlar matchas bara mot de grupper av anpassade variabler som du anger. Så här anger du till exempel grupperna ”RPCS3” och ”PSN”:
 
 ```
 ${RPCS3}${PSN}
 ```
 
-# Hur det fungerar
+# Så fungerar det
 
-There are two variable files, `customVariables.json` which is maintained by SRM (don't change this one, your changes will be overwritten every time SRM restarts) and `userVariables.json` which is where you should put your own variables. Both files are located in SRM's `Config Directory`. Your handcrafted variables will take preference over SRMs defaults.
+Det finns två variabelfiler. `customVariables.json` underhålls av SRM. Ändringar du gör i den skrivs över varje gång SRM startas om. Lägg dina egna variabler i `userVariables.json`. Båda filerna finns i SRM:s `konfigurationsmapp`. Dina egna variabler har företräde framför SRM:s standardvärden.
 
-Both `customVariables.json` and `userVariables.json` have the same JSON structure. SRM will throw an error unless the following JSON structure is used:
+`customVariables.json` och `userVariables.json` har samma JSON-struktur. SRM visar ett fel om följande JSON-struktur inte används:
 
 ```
 {
@@ -29,10 +29,10 @@ Both `customVariables.json` and `userVariables.json` have the same JSON structur
 }
 ```
 
-Then if your glob were `romsdir/${title}.wad` and you had a `The Legend of Zelda.wad` located in `romsdir`, you would set the title from custom variable field to `${Group2}` to obtain a title of "The Legend of Link".
+Anta att globmönstret är `romsdir/${title}.wad` och att filen `The Legend of Zelda.wad` finns i mappen `romsdir`. Ange då `${Group2}` i fältet för titel från egen variabel för att få titeln ”The Legend of Link”.
 
-## Separating sort-as-title from display-title
-If you'd like a separate sorting title in steam, you can replace
+## Använd olika titlar för sortering och visning
+Om du vill sortera ett spel under en annan titel i Steam kan du ersätta
 
 ```
     "Group1": {
@@ -40,7 +40,7 @@ If you'd like a separate sorting title in steam, you can replace
         ...
     }, ...
 ```
-by
+med
 
 ```
     "Group1": {
@@ -52,13 +52,13 @@ by
     }, ...
 ```
 
-Note that you also have to configure the `Sort Names From Custom Variable` field in the parser; in this case you would set it to `${Group1}`.
+Du måste också fylla i tolkens fält `Sorteringsnamn från anpassad variabel`. I det här exemplet anger du `${Group1}`.
 
 
-## Case-insensitive variables
+## Skilj inte på stora och små bokstäver i variabler
 
-If enabled, case-insensitive matching will be done and first matched custom variable will be used.
+När alternativet är aktiverat görs ingen skillnad mellan stora och små bokstäver. Den första anpassade variabeln som matchar används.
 
-## Skip file if variable not found
+## Hoppa över filen om ingen variabel hittas
 
-If enabled, titles that don't match a variable will be excluded.
+När alternativet är aktiverat utesluts titlar som inte matchar någon variabel.
