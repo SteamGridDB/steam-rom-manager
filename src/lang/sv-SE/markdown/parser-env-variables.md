@@ -1,17 +1,17 @@
-## Environment variables
-These variables are pre parsed and can be used even in the Rom Directory, Steam Directory, Executable Location, and Start In Dir fields.
-| Variable (case-insensitive) | Corresponding value                                     |
-| ---------------------------:|:------------------------------------------------------- |
-|                      `${/}` | System specific directory separator: `\` or `/`        |
-|                 `${srmdir}` | Directory of portable SRM executable                    |
-|         `${steamdirglobal}` | Global steam directory, specified in `Settings`         |
-|         `${accountsglobal}` | Global user accounts, specified in `Settings`           |
-|          `${romsdirglobal}` | Global ROMs directory, specified in `Settings`          |
-|          `${retroarchpath}` | Path to Retroarch executable, specified in `Settings`   |
-|                `${racores}` | Directory of retroarch cores, specified in `Settings`   |
-|         `${localimagesdir}` | Directory of your local images, specified in `Settings` |
+## Miljövariabler
+Dessa variabler tolkas i förväg och kan även användas i fälten för ROM-mapp, Steam-mapp, sökväg till körbar fil och startmapp.
+| Variabel (skiftlägesokänslig) | Motsvarande värde                                                            |
+| -----------------------------:|:---------------------------------------------------------------------------- |
+|                        `${/}` | Operativsystemets sökvägsavgränsare: `\` eller `/`                          |
+|                   `${srmdir}` | Mappen med den körbara filen för den portabla versionen av SRM               |
+|           `${steamdirglobal}` | Global Steam-mapp som anges under `Inställningar`                            |
+|           `${accountsglobal}` | Globala användarkonton som anges under `Inställningar`                       |
+|            `${romsdirglobal}` | Global ROM-mapp som anges under `Inställningar`                              |
+|            `${retroarchpath}` | Sökväg till den körbara filen för RetroArch, som anges under `Inställningar` |
+|                  `${racores}` | Mapp för RetroArch-kärnor som anges under `Inställningar`                    |
+|           `${localimagesdir}` | Mapp för lokala bilder som anges under `Inställningar`                       |
 
 
-The utility of the environment variable `${srmdir}` is to make SRM fully portable, eg if you wanted to have the directory layout `D:\Games\Roms` and `D:\Games\PortableSRM\SRM.exe` then setting the field Roms Directory to be `${srmdir}${/}..${/}Roms` would allow you to move the Games directory somewhere else without breaking your setup.
+Med miljövariabeln `${srmdir}` blir SRM helt portabelt. Om dina ROM-filer finns i `D:\Games\Roms` och SRM i `D:\Games\PortableSRM\SRM.exe` kan du ange `${srmdir}${/}..${/}Roms` som ROM-mapp. Då kan du flytta hela mappen Games utan att behöva ändra inställningarna.
 
-Function variables can also be used in fields that permit environment variables (e.g. `${os:win|C:\path\to\startdir|${os:linux|/path/to/startdir}}`)
+Funktionsvariabler kan också användas i fält som tillåter miljövariabler (till exempel `${os:win|C:\path\to\startdir|${os:linux|/path/to/startdir}}`).
