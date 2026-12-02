@@ -1,9 +1,9 @@
-# UPlay Parser Specific Inputs
+# Inställningar för UPlay-tolken
 
-## Ubisoft Directory Override
-By default Steam ROM Manager assumes your UPlay install is located in `C:\Program Files (x86)\Ubisoft`. This field allows you to override that path if your UPlay installation is elsewhere.
+## Annan mapp för Ubisoft
+Som standard förutsätter Steam ROM Manager att UPlay är installerat i `C:\Program Files (x86)\Ubisoft`. Om du har installerat UPlay någon annanstans kan du ange sökvägen här.
 
-## Launch Via UPlay `[Recommend disabled]`
-What it sounds like, this toggle let's you set whether games will launch via UPlay or directly from the game's executable.
+## Starta via UPlay `[bör vara avstängt]`
+Här väljer du om spel ska startas via UPlay eller direkt via spelets körbara fil.
 
-For UPlay this doesn't matter too much as UPlay games will automatically launch UPlay in the background even when launched from the executable. Steam Overlay will not work when `Launch via UPlay` is enabled, whereas both Steam and Ubisoft overlays work when `Launch via UPlay` is disabled.
+Även när du startar ett UPlay-spel via den körbara filen startar spelet automatiskt UPlay i bakgrunden. Steam-överlägget fungerar inte när `Starta via UPlay` är aktiverat. När `Starta via UPlay` är avstängt fungerar både Steams och Ubisofts överlägg.
