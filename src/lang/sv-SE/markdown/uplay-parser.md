@@ -1,7 +1,7 @@
-# UPlay Parser
+# UPlay-tolk
 
-This parser imports games from `UPlay` (also known as `Ubisoft Connect`) so that artwork can be chosen for them and they can be added into Steam. If it doesn't work it is most likely because Ubisoft has altered the structure of their game database, in this case please let the developers of SRM know and we will resolve the issue.
+Den här tolken importerar spel från `UPlay` (även känt som `Ubisoft Connect`) så att du kan välja bildmaterial och lägga till spelen i Steam. Om det inte fungerar har Ubisoft troligen ändrat speldatabasens struktur. Meddela i så fall SRM:s utvecklare så att vi kan åtgärda problemet.
 
-## Compatibility
+## Kompatibilitet
 
-This parser is currently functional on `Windows` systems only.
+Tolken fungerar för närvarande bara på `Windows`.
