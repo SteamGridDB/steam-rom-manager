@@ -1,9 +1,9 @@
-# itch.io Parser Specific Inputs
+# Inställningar för itch.io-tolken
 
-## itch.io AppData Path Override
-By default Steam ROM Manager assumes your itch.io app data is located at `%APPDATA%\itch` on windows `$HOME/.config/itch` on linux and `$HOME/Library/Application Support/itch` on macos. This field allows you to override that path if your itch.io user data is elsewhere.
+## Annan mapp för programdata från itch.io
+Som standard söker Steam ROM Manager efter programdata för itch.io i `%APPDATA%\itch` i Windows, i `$HOME/.config/itch` i Linux och i `$HOME/Library/Application Support/itch` i macOS. Om dina användardata för itch.io finns någon annanstans kan du ange sökvägen här.
 
-## itch.io Windows-on-Linux Install Drive Redirect
-On Linux, Windows app locations are recorded with Windows paths, even if running via Proton/Wine. If set, this field replaces the root of game paths. For example, this would change a `C:\\Path\To\Game.exe` to `<field value>/Path/To/Game.exe`.
+## Omdirigera installationsenheten för Windows-spel i Linux
+I Linux sparas sökvägar till Windows-program i Windows-format, även när programmen körs med Proton eller Wine. Om du fyller i fältet ersätter värdet roten i spelens sökvägar. Då kan till exempel `C:\\Path\To\Game.exe` bli `<field value>/Path/To/Game.exe`.
 
-This field only has an effect on Linux systems.
+Fältet har bara effekt i Linux.
