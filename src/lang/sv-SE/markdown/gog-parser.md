@@ -1,7 +1,7 @@
-# GOG Galaxy Parser
+# GOG Galaxy-tolk
 
-This parser imports games from `GOG Galaxy` so that artwork can be chosen for them and they can be added into Steam. If it doesn't work it is because GOG Galaxy has altered the structure of their game database, in this case please let the developers of SRM know and we will resolve the issue.
+Tolken importerar spel från `GOG Galaxy` så att du kan välja bildmaterial och lägga till spelen i Steam. Om det inte fungerar har GOG Galaxy ändrat speldatabasens struktur. Meddela SRM-utvecklarna så att de kan åtgärda problemet.
 
-## Compatibility
+## Kompatibilitet
 
-This parser is currently functional on `Windows` systems only.
+Tolken fungerar i `Windows` och macOS.
