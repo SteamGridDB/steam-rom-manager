@@ -1,7 +1,7 @@
-# Steam directory `[supports env variables]`
+# Steam-mapp `[stöder miljövariabler]`
 
-Must be a valid Steam directory which contains Steam executable. In order for Steam account to be detected, user must have logged in at least once.
+Välj en Steam-mapp som innehåller Steams körbara fil. För att SRM ska hitta ett Steam-konto måste användaren ha loggat in minst en gång.
 
-## How do I limit edited Steam accounts?
+## Hur väljer jag vilka Steam-konton som ändras?
 
-Enable **Show advanced options** and check **User accounts** option.
+Aktivera **Visa avancerade alternativ** och välj konton under **Användarkonton**.
