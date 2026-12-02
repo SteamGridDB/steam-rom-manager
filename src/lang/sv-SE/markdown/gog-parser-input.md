@@ -1,20 +1,20 @@
-# GOG Galaxy Parser Specific Inputs
+# Inställningar för GOG Galaxy-tolken
 
-## Galaxy Path Override
+## Annan sökväg till GOG Galaxy
 
-By default Steam ROM Manager assumes your GOG Galaxy executable is located at `C:\Program Files (x86)\GOG Galaxy\GalaxyClient.exe` on Windows and `/Applications/GOG Galaxy.app/Contents/MacOS/GOG Galaxy` on Mac. This field allows you to override that path if your GOG Galaxy executable is elsewhere.
+Som standard söker Steam ROM Manager efter GOG Galaxys körbara fil på `C:\Program Files (x86)\GOG Galaxy\GalaxyClient.exe` i Windows och på `/Applications/GOG Galaxy.app/Contents/MacOS/GOG Galaxy` i macOS. Om GOG Galaxy är installerat någon annanstans kan du ange sökvägen här.
 
-Specifying the correct location of GOG Galaxy's executable is only necessary if you enable launch via GOG Galaxy (see below), as otherwise SRM has no need of the location of GOG Galaxy's executable.
+SRM behöver bara sökvägen till den körbara filen om du väljer att starta spel via GOG Galaxy (se nedan).
 
-## Launch via GOG Galaxy `[Recommend disabled]`
+## Starta spel via GOG Galaxy `[bör vara inaktiverat]`
 
-What it sounds like, this toggle determines whether games launch via GOG Galaxy or directly. For some games launching from GOG Galaxy may fail, and the Steam overlay will most likely not work.
+Välj om spelen ska startas via GOG Galaxy eller direkt. Vissa spel kanske inte går att starta via GOG Galaxy, och Steam-överlägget kommer troligen inte att fungera.
 
-## Parse Linked Executables from GOG Galaxy
+## Läs in länkade körbara filer från GOG Galaxy
 
-If enabled, SRM will pull in not only GOG games aquired from GOG Galaxy's store, but also those you have manually linked executables for in GOG Galaxy. This is desirable if those games are not being parsed into SRM elsewhere.
+Aktivera alternativet om du vill att SRM även ska läsa in spel vars körbara filer du har länkat manuellt i GOG Galaxy, utöver spelen från GOG-butiken. Det är användbart om ingen annan tolk läser in de spelen i SRM.
 
-A caveat is that because GOG Galaxy does not store the names linked executables in its database, SRM will use the directory name of the executable on Windows (e.g. `C:\\path\\to\\Hoa\\LaunchHoa.exe` would be assigned the title `Hoa`) and the executable name on Mac (e.g. `/Applications/Symphonia.app` would be assigned the title `Symphonia`).
+GOG Galaxy sparar inte namnen på länkade körbara filer i databasen. I Windows använder SRM därför mappens namn (till exempel får `C:\\path\\to\\Hoa\\LaunchHoa.exe` titeln `Hoa`). I macOS använder SRM programmets namn (till exempel får `/Applications/Symphonia.app` titeln `Symphonia`).
 
-## Parse using Registry instead of Galaxy DB `[Windows only] [Recommend disabled]`
-This option will parse the Windows Registry for installed GOG games instead of GOG Galaxy's SQL database, allowing the parser to work even if GOG Galaxy is not installed. If this is enabled, `Parse Linked Executables` will of have no effect, but `Launch via GOG Galaxy` will work as normal.
+## Läs från Windows-registret i stället för från Galaxy-databasen `[endast Windows] [bör vara inaktiverat]`
+När alternativet är aktiverat söker tolken efter installerade GOG-spel i Windows-registret i stället för i GOG Galaxys SQL-databas. Då fungerar tolken även om GOG Galaxy inte är installerat. Då har `Läs in länkade körbara filer` ingen effekt, men `Starta spel via GOG Galaxy` fungerar som vanligt.
