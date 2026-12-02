@@ -1,5 +1,5 @@
-# GitHub Launcher Parser Specific Inputs
+# Inställningar för GitHub Launcher-tolken
 
-## GitHub Launcher Install Directory
+## Installationsmapp för GitHub Launcher
 
-As [GitHub Launcher](https://github.com/SirDiabo/GithubLauncher/) is a portable application, you have to provide us with its install directory before we can do any parsing!
+[GitHub Launcher](https://github.com/SirDiabo/GithubLauncher/) är ett portabelt program. Du måste därför ange installationsmappen innan SRM kan läsa in spelen.
