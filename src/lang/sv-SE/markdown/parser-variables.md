@@ -1,85 +1,85 @@
-# Parser variables
+# Tolkvariabler
 
-Here are tables of variables that can be used with options that have `[supports variables]`{.noWrap} specified in their descriptions. Variable can be nested.
+Tabellerna visar vilka variabler du kan använda för inställningar där det står `[stöder variabler]`{.noWrap} i beskrivningen. Du kan använda en variabel inuti en annan.
 
-## Directory variables
+## Mappvariabler
 
-| Variable (case-insensitive) | Corresponding value                       |
-| ---------------------------:|:----------------------------------------- |
-|                 `${exeDir}` | Executable directory                      |
-|                 `${romDir}` | ROMs directory                            |
-|               `${steamDir}` | Steam directory                           |
-|             `${startInDir}` | "StartIn" directory                       |
-|                `${fileDir}` | Files returned by a parser or a directory |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                    |
+| -----------------------------:|:------------------------------------ |
+|                   `${exeDir}` | Mappen med den körbara filen         |
+|                   `${romDir}` | ROM-mappen                           |
+|                 `${steamDir}` | Steam-mappen                         |
+|               `${startInDir}` | Startmappen                          |
+|                  `${fileDir}` | Filen eller mappen som tolken hittar |
 
-In case executable directory input is left **empty**, `${exeDir}`{.noWrap} is equal to `${fileDir}`{.noWrap}. Moreover, if "StartIn" directory is left **empty**, `${startInDir}`{.noWrap} is equal to `${exeDir}`{.noWrap}.
+Om fältet för den körbara filens mapp är **tomt** får `${exeDir}`{.noWrap} samma värde som `${fileDir}`{.noWrap}. Om fältet för startmappen är **tomt** får `${startInDir}`{.noWrap} samma värde som `${exeDir}`{.noWrap}.
 
-## Name variables
+## Namnvariabler
 
-| Variable (case-insensitive) | Corresponding value                                             |
-| ---------------------------:|:--------------------------------------------------------------- |
-|                `${exeName}` | Name of executable (without extension)                          |
-|               `${fileName}` | Name of file which was returned by a parser (without extension) |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                                  |
+| -----------------------------:|:-------------------------------------------------- |
+|                  `${exeName}` | Den körbara filens namn utan filändelse            |
+|                 `${fileName}` | Namnet på filen som tolken hittar, utan filändelse |
 
-In case executable directory input is left **empty**, `${exeName}`{.noWrap} is equal to `${fileName}`{.noWrap}.
+Om fältet för den körbara filens mapp är **tomt** får `${exeName}`{.noWrap} samma värde som `${fileName}`{.noWrap}.
 
-## Extension variables
+## Variabler för filändelser
 
-| Variable (case-insensitive) | Corresponding value                                           |
-| ---------------------------:|:------------------------------------------------------------- |
-|                 `${exeExt}` | Extension of executable (with a dot)                          |
-|                `${fileExt}` | Extension of file which was returned by a parser (with a dot) |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                                        |
+| -----------------------------:|:-------------------------------------------------------- |
+|                   `${exeExt}` | Den körbara filens filändelse, inklusive punkt           |
+|                  `${fileExt}` | Filändelsen för filen som tolken hittar, inklusive punkt |
 
-In case executable directory input is left **empty**, `${exeExt}`{.noWrap} is equal to `${fileExt}`{.noWrap}.
+Om fältet för den körbara filens mapp är **tomt** får `${exeExt}`{.noWrap} samma värde som `${fileExt}`{.noWrap}.
 
-## Path variables
+## Sökvägsvariabler
 
-| Variable (case-insensitive) | Corresponding value                                |
-| ---------------------------:|:-------------------------------------------------- |
-|                `${exePath}` | Full path to an executable                         |
-|               `${filePath}` | Full path to a file which was returned by a parser |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                               |
+| -----------------------------:|:----------------------------------------------- |
+|                  `${exePath}` | Fullständig sökväg till den körbara filen       |
+|                 `${filePath}` | Fullständig sökväg till filen som tolken hittar |
 
-In case executable directory input is left **empty**, `${exePath}`{.noWrap} is equal to `${filePath}`{.noWrap}.
+Om fältet för den körbara filens mapp är **tomt** får `${exePath}`{.noWrap} samma värde som `${filePath}`{.noWrap}.
 
-## Parser variables
+## Tolkvariabler
 
-| Variable (case-insensitive) | Corresponding value                              |
-| ---------------------------:|:------------------------------------------------ |
-|                  `${title}` | Extracted title                                  |
-|          `${shortcutTitle}` | Title after shortcut passthrough                 |
-|    `${customVariableTitle}` | Title after custom variable application          |
-|             `${fuzzyTitle}` | Title after fuzzy matching                       |
-|             `${finalTitle}` | Title which was the end result of title modifier |
-|            `${parserTitle}` | The value of the `Parser Title` field            |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                                              |
+| -----------------------------:|:-------------------------------------------------------------- |
+|                    `${title}` | Titeln som tolken har hämtat                                   |
+|            `${shortcutTitle}` | Titeln efter att en eventuell genväg har följts                |
+|      `${customVariableTitle}` | Titeln efter att en eventuell anpassad variabel har tillämpats |
+|               `${fuzzyTitle}` | Titeln efter ungefärlig matchning                              |
+|               `${finalTitle}` | Titeln efter att titelmodifieraren har tillämpats              |
+|              `${parserTitle}` | Värdet i fältet `Tolkens titel`                                |
 
-The title variables are the steps of the title waterfall, in order. A step that doesn't change the title has the title of the step before it: for example, if fuzzy matching **fails** or is **disabled**, `${fuzzyTitle}`{.noWrap} is equal to `${customVariableTitle}`{.noWrap} (which is `${title}`{.noWrap} unless a custom variable or shortcut passthrough changed it).
+Titelvariablerna motsvarar i tur och ordning stegen i titelbearbetningen. Om ett steg inte ändrar titeln behålls titeln från föregående steg. Om den ungefärliga matchningen **misslyckas** eller är **inaktiverad** får `${fuzzyTitle}`{.noWrap} samma värde som `${customVariableTitle}`{.noWrap}. Det är samma värde som `${title}`{.noWrap} om titeln inte har ändrats av en anpassad variabel eller genom att en genväg har följts.
 
 ## Funktionsvariabler
 
-|                                 Variable (case-insensitive) | Corresponding function                                                                                                 |
-| -----------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------- |
-|                 `${regex\|input\|substitution(optional)}` | Executes regex on input. Supports `u`, `g` and `i` flags (captured groups are joined, unless substitution is provided) |
-|                                             `${uc\|input}` | Uppercase variable. Transforms input to uppercase                                                                      |
-|                                             `${lc\|input}` | Lowercase variable. Transforms input to lowercase                                                                      |
-|                                       `${cv:group\|input}` | Change input with matched custom variable (group is optional)                                                          |
-|                                            `${rdc\|input}` | Replace diacritic input characters with their latin equivalent                                                         |
-| `${os:[win\|mac\|linux]\|on match\|no match(optional)}` | If OS matches, uses `on match` value or `no match` otherwise                                                           |
+|                               Variabel (skiftlägesokänslig) | Motsvarande funktion                                                                                                                                       |
+| -----------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                 `${regex\|input\|substitution(optional)}` | Tillämpar det reguljära uttrycket på indatavärdet. Stöder flaggorna `u`, `g` och `i`. Fångstgrupperna fogas samman om du inte anger någon ersättningstext. |
+|                                             `${uc\|input}` | Variabel för versaler. Omvandlar indatavärdet till versaler                                                                                                |
+|                                             `${lc\|input}` | Variabel för gemener. Omvandlar indatavärdet till gemener                                                                                                  |
+|                                       `${cv:group\|input}` | Ersätter indatavärdet med motsvarande anpassad variabel. Gruppen är valfri.                                                                                |
+|                                            `${rdc\|input}` | Ersätter bokstäver med diakritiska tecken med motsvarande grundbokstav                                                                                     |
+| `${os:[win\|mac\|linux]\|on match\|no match(optional)}` | Använder värdet `on match` om operativsystemet matchar, annars `no match`                                                                                  |
 
-### Function variable example
+### Exempel på funktionsvariabler
 
-Let's say that `${title}` variable equals to `Pokémon (USA) (Disc 1).iso`. Then these variables:
+Anta att variabeln `${title}` har värdet `Pokémon (USA) (Disc 1).iso`. Följande uttryck:
 
 ```
-${/.*/|${title}}                           //Matches everything
-${/(.*)/|${title}}                         //Captures everything
-${/(\(.*?\))/|${title}|}                   //Captures all brackets and substitutes with nothing
-${/(\(Disc\s?[0-9]\))/|${title}}           //Captures "Disc..." part
-${uc|${/(\(Disc\s?[0-9]\))/|${title}}}     //Captures "Disc..." part and transforms it to uppercase
-${rdc|${title}}                            //Replace diacritic characters (in this case: é -> e)
-file${os:linux|.so|${os:win|.dll}}         //Selects correct file extension for OS
+${/.*/|${title}}                           //Matchar allt
+${/(.*)/|${title}}                         //Fångar allt
+${/(\(.*?\))/|${title}|}                   //Fångar alla parenteser med innehåll och tar bort dem
+${/(\(Disc\s?[0-9]\))/|${title}}           //Fångar delen med ”Disc”
+${uc|${/(\(Disc\s?[0-9]\))/|${title}}}     //Fångar delen med ”Disc” och omvandlar den till versaler
+${rdc|${title}}                            //Ersätter bokstäver som har diakritiska tecken (här: é -> e)
+file${os:linux|.so|${os:win|.dll}}         //Väljer filändelse efter operativsystem
 ```
 
-will be replaced with these:
+ger då följande resultat i samma ordning:
 
 ```
 Pokémon (USA) (Disc 1).iso
@@ -89,10 +89,10 @@ Pokémon.iso
 (DISC 1)
 Pokemon (USA) (Disc 1).iso
 
---On linux:
+--I Linux:
 file.so
---On Windows:
+--I Windows:
 file.dll
---On Mac OS:
+--I macOS:
 file
 ```
