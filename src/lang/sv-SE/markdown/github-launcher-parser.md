@@ -1,3 +1,3 @@
-# GitHub Launcher Parser
+# GitHub Launcher-tolk
 
-This parser imports games from [GitHub Launcher](https://github.com/SirDiabo/GithubLauncher/), a project for managing and auto updating games that get releases via GitHub. If it doesn't work it is because Github Launcher has altered the structure of their game database, in this case please let the developers of SRM know and we will resolve the issue.
+Den här tolken importerar spel från [GitHub Launcher](https://github.com/SirDiabo/GithubLauncher/), ett program som hanterar och automatiskt uppdaterar spel som ges ut via GitHub. Om detta inte fungerar kan GitHub Launcher ha ändrat strukturen på sin speldatabas. Meddela i så fall SRM:s utvecklare så att vi kan åtgärda problemet.
