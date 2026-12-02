@@ -1,7 +1,7 @@
-# Artwork providers
+# Bildkällor
 
-Here you can select artwork providers (online sources of game art) that are used by SRM to get art for your games.
+Välj vilka bildkällor på nätet som SRM ska hämta bildmaterial till dina spel från.
 
-## Similar option in "Settings" menu
+## Motsvarande alternativ under Inställningar
 
-Settings menu has "Enabled providers" which enable artwork providers globally -- if it's not enabled in Settings, it won't work.
+Under Inställningar väljer du ”Aktiverade bildkällor” för hela programmet. Tolken kan bara använda källor som är aktiverade där.
