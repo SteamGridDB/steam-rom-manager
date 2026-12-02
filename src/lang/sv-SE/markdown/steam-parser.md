@@ -1,3 +1,3 @@
-# Steam parser
+# Steam-tolk
 
-This parser imports steam games into SRM so you can manage their artwork. It does not add shortcuts, and as such is an `Artwork Only` parser. This parser requires the `User Accounts` field to be set.
+Den här tolken importerar Steam-spel till SRM så att du kan hantera deras bildmaterial. Tolken lägger inte till några genvägar och tillhör därför typen `Endast bilder`. För att använda tolken måste du fylla i fältet `Användarkonton`.
