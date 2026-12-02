@@ -1,8 +1,8 @@
-# Legendary Parser
+# Legendary-tolk
 
-This parser imports games from [Legendary](https://github.com/derrod/legendary), the open source commandline alternative to the `Epic Games Store`, so that artwork can be chosen for them and they can be added into Steam.
+Den här tolken importerar spel från [Legendary](https://github.com/derrod/legendary) så att du kan välja bildmaterial och lägga till spelen i Steam. Legendary är ett kommandoradsalternativ med öppen källkod till `Epic Games Store`.
 
-If it doesn't work it is because has altered the structure of their game manifests, in this case please let the developers of SRM know and we will resolve the issue.
+Om detta inte fungerar kan strukturen på spelens manifestfiler ha ändrats. Meddela i så fall SRM:s utvecklare så att vi kan åtgärda problemet.
 
 ## Kompatibilitet
-This parser works on `Windows`, `Linux`, and `Mac OS`. It would probably run just fine on your toaster if your toaster has an `installed.json` file somewhere.
+Den här tolken fungerar på `Windows`, `Linux` och `Mac OS`. Den skulle nog till och med fungera på din brödrost om det fanns en `installed.json`-fil någonstans på den.
