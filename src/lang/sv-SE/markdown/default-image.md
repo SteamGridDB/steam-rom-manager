@@ -1,13 +1,13 @@
-# Default image `[supports variables]`{.noWrap}
+# Standardbild `[stöder variabler]`{.noWrap}
 
-Allows one to use an image, stored locally, as a default/fallback image. A [special glob input](#special-glob-input) string is used to retrieve images. Only the first retrieved image is used.
+Du kan använda en bild som finns på datorn som reservbild. Bilderna hämtas med ett [särskilt globmönster](#special-glob-input). Endast den första bilden som hittas används.
 
-This image will be shown **only** if there are no other images available. If Steam image is available, you will be able to choose from Steam and this image.
+Bilden visas **bara** om det inte finns några andra bilder att välja bland. Om det finns en bild från Steam kan du välja mellan den och standardbilden.
 
-## Allowed image extensions
+## Tillåtna filändelser för bilder
 
-Only `JPEG`{.noWrap}, `JPG`{.noWrap}, `PNG`{.noWrap} and `TGA`{.noWrap} file extensions are supported. Even if parser finds files with other extensions, they are not included into the final list.
+Följande filändelser stöds: `JPEG`{.noWrap}, `JPG`{.noWrap}, `PNG`{.noWrap} och `TGA`{.noWrap}. Filer med andra filändelser visas inte i listan även om tolken hittar dem.
 
-## Can you move the directory of default image after saving app list?
+## Kan jag flytta mappen med standardbilden när jag har sparat programlistan?
 
-Yes, once the list is saved, default image is copied to a Steam directory where they are renamed to match Steam's APP ID.
+Ja. När du sparar listan kopieras standardbilden till en Steam-mapp och får ett namn som motsvarar Steams app-id.
