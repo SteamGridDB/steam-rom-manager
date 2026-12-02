@@ -1,15 +1,15 @@
-## Image provider API options
+## API-inställningar för bildkällor
 
-This set of options are direct inputs into the APIs of image providers, for example SteamGridDB's [API](https://www.steamgriddb.com/api/v2).
+De här inställningarna skickas direkt till bildkällornas API:er, till exempel SteamGridDB:s [API](https://www.steamgriddb.com/api/v2).
 
-An interesting quirk of these settings is that re-generating the game list in Add Games (hitting the `Refresh` button) *will only add artwork*, not remove it. If one wants to apply a stronger set of filters and remove artwork, one has to hit the `Remove from Steam` button in Add Games before hitting `Refresh`. The reason for this behavior is that it allows for *preferential* artwork selection. For example, one might first generate the game list with the blurred grid filter on and then re-generate it with the blurred grid filter off in order to achieve the effect of *preferring* blurred grids, but still allowing non-blurred grids in the case no blurred grid exists.
+När du skapar spellistan på nytt genom att klicka på `Uppdatera` under Lägg till spel *läggs bara nytt bildmaterial till*. Befintliga bilder finns kvar. Om du vill använda snävare filter och ta bort bilder klickar du först på `Ta bort från Steam` under Lägg till spel och sedan på `Uppdatera`. På så sätt kan du *prioritera* vissa typer av bilder. Om du till exempel *föredrar* suddiga omslagsbilder kan du skapa spellistan först med filtret för suddiga bilder på och sedan med filtret av. Då får du även andra bilder för spel som saknar en suddig omslagsbild.
 
 ## SteamGridDB
 
-* Allow NSFW artwork - self-explanatory.
-* Allow joke artwork - self-explanatory.
-* Allowed grid styles - Alternate, Blurred, White Logo, Materiel, or No Logo. Applies to posters and to banner grids.
-* Allowed hero styles - Alternate, Blurred, Materiel.
-* Allowed logo styles - Official, White, Black, Custom.
-* Allowed icon styles - Official, Custom.
-* Allowed animation types - Static (`.png`,`.ico`, etc), Animated (`.webp`).
+* Tillåt bilder som kan vara olämpliga på arbetsplatsen (NSFW).
+* Tillåt skämtbilder.
+* Tillåtna rutnätsstilar: alternativ, suddig, vit logotyp, materialdesign eller utan logotyp. Gäller både affischer och liggande omslagsbilder.
+* Tillåtna stilar för bakgrundsbilder: alternativ, suddig eller materialdesign.
+* Tillåtna stilar för logotyper: officiell, vit, svart eller anpassad.
+* Tillåtna stilar för ikoner: officiell eller anpassad.
+* Tillåtna bildtyper: stillbilder (till exempel `.png` och `.ico`) och animerade bilder (`.webp`).
