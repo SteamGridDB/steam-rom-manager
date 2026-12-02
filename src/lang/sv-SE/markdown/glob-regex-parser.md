@@ -1,3 +1,3 @@
-# Glob-regex Parser
+# Globtolk med reguljära uttryck
 
-A glob based path parser used to extract title from a file path. Furthermore, a regular expression can be used to modify title even further. This is meant to be used when a simple "Glob" parser is not enough.
+Tolken använder ett globmönster för att hämta en titel ur en sökväg. Dessutom kan du bearbeta titeln vidare med ett reguljärt uttryck. Använd den här tolken när den vanliga globtolken inte räcker till.
