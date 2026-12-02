@@ -1,3 +1,3 @@
-# Parsers
+# Tolkar
 
-In this page you can chose what systems you want to add to your Steam Library. Simply toggle them on or off, after that click on **Add Games**
+Här väljer du vilka system du vill lägga till i ditt Steam-bibliotek. Aktivera de system du vill ha med, stäng av de övriga och klicka sedan på **Lägg till spel**.
