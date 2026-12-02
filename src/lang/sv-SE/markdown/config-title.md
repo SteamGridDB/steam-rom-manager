@@ -1,5 +1,5 @@
-# Parser title
+# Tolkens namn
 
-Title of the parser. Does not have to be unique, but is required.
+Namnet på tolken. Du måste ange ett namn, men flera tolkar kan ha samma namn.
 
-This field will not affect what is added to `Steam` in any way.
+Fältet påverkar inte vad som läggs till i `Steam`.
