@@ -1,11 +1,11 @@
-# Title modifier `[supports variables]`{.noWrap}
+# Titelmodifierare `[stöder variabler]`{.noWrap}
 
-Defaults to `${fuzzyTitle}`{.noWrap} if field is unset. This setting can be used to prepend or append desired characters to a Steam shortcut's `Title`. For example, given that `${fuzzyTitle}`{.noWrap} is `Zelda 2`, you can add `(1.7.5)` to it by setting value to:
+Om du lämnar fältet tomt används `${fuzzyTitle}`{.noWrap}. Här kan du lägga till tecken före eller efter Steam-genvägens `titel`. Om `${fuzzyTitle}`{.noWrap} till exempel är `Zelda 2` och du vill lägga till `(1.7.5)` anger du:
 
 ```
 ${fuzzyTitle} (1.7.5)
 ```
 
-You can use `${title}`{.noWrap} or any other variable to construct the final title.
+Du kan använda `${title}`{.noWrap} eller någon annan variabel för att sätta samman den slutliga titeln.
 
-This setting influences Steam's APP ID.
+Inställningen påverkar vilket app-id Steam använder.
