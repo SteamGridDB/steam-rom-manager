@@ -1,9 +1,9 @@
-# EA Desktop Parser Specific Inputs
+# Inställningar för EA Desktop-tolken
 
-## EA Games Directory Override
-By default Steam ROM Manager assumes your `EA Desktop` games are installed at ``C:\Program Files\EA Games\`. This field allows you to change that to wherever your games are installed, e.g.``D:\Games\EA Games`.
+## Annan mapp för EA Games
+Som standard söker Steam ROM Manager efter spel från `EA Desktop` i mappen `C:\Program Files\EA Games`. Om du har installerat spelen någon annanstans anger du den mappen här, till exempel `D:\Games\EA Games`.
 
-## Launch Games Via EA Desktop
-If enabled SRM will add a shortcut to `origin2://game/launch/?offerIds=${gameid}` instead of just the game's executable. This ensures the game launches via EA and will have access to online services.
+## Starta spel via EA Desktop
+När alternativet är aktiverat skapar SRM en genväg till `origin2://game/launch/?offerIds=${gameid}` i stället för till spelets körbara fil. Då startas spelet via EA och får tillgång till onlinetjänsterna.
 
-`This is required to add EA Play games. EA Play games will not be detected if this is not toggled on.`
+`Alternativet måste vara aktiverat för att du ska kunna lägga till EA Play-spel. Om alternativet är avstängt hittas inga EA Play-spel.`
