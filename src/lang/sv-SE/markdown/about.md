@@ -1,54 +1,54 @@
 ## Systeminformation
 
-Om du har problem med SRM, tveka inte att besöka [discorden](https://discord.gg/bnSVJrz) eller [subredditen](https://www.reddit.com/r/SteamRomManager/) och be om vår hjälp. För att vi ska kunna hjälpa dig vill vi att du tillhandahåller den här informationen:
+Har du problem med SRM? Be om hjälp på vår [Discord-server](https://discord.gg/bnSVJrz) eller i vårt [forum på Reddit](https://www.reddit.com/r/SteamRomManager/). För att kunna hjälpa dig behöver vi följande uppgifter:
 
-* SRM version: **#{APP[version]}** emudeckText
+* SRM-version: **#{APP[version]}** emudeckText
 * Operativsystem: **#{APP[os]}**
 
 ## Användbara länkar
 
-* [SRM utgåvor](https://github.com/SteamGridDB/steam-rom-manager/releases)
+* [SRM-utgåvor](https://github.com/SteamGridDB/steam-rom-manager/releases)
 * [Discord-server](https://discord.gg/bnSVJrz)
 * [r/SteamRomManager](https://www.reddit.com/r/SteamRomManager/)
-* [Steam Group](https://steamcommunity.com/groups/steamrommanager)
-* [Github Repo](https://github.com/SteamGridDB/steam-rom-manager)
-* [Crowdins översättningsprojekt](https://crowdin.com/project/steam-rom-manager)
+* [Steam-grupp](https://steamcommunity.com/groups/steamrommanager)
+* [Källkod på GitHub](https://github.com/SteamGridDB/steam-rom-manager)
+* [Översättningsprojekt på Crowdin](https://crowdin.com/project/steam-rom-manager)
 
-## Support
+## Stöd projektet
 
-Help support continued progress on Steam ROM Manager at:
+Du kan stödja den fortsatta utvecklingen av Steam ROM Manager här:
 
 <a href="https://www.buymeacoffee.com/cbartondock">
   <img src="https://raw.githubusercontent.com/SteamGridDB/steam-rom-manager/master/src/assets/images/buy-me-a-coffee.png" alt="Buy Me A Coffee" width="160">
 </a>
 
-If you enjoy Steam ROM Manager and want it to continue to be useful also consider supporting [SteamGridDB](https://www.steamgriddb.com/)'s Patreon. [SteamGridDB](https://www.steamgriddb.com/) hosts all of the artwork Steam ROM Manager uses to make your Steam library the envy of the town, so we should probably help them keep their lights on.
+Om du har glädje av Steam ROM Manager kan du också stödja [SteamGridDB](https://www.steamgriddb.com/) på Patreon. [SteamGridDB](https://www.steamgriddb.com/) tillhandahåller allt bildmaterial som Steam ROM Manager använder för att göra ditt Steam-bibliotek till något som andra kan avundas. Hjälp gärna till att hålla tjänsten igång.
 
 <a href="https://www.patreon.com/steamgriddb">
     <img src="https://c5.patreon.com/external/logo/become_a_patron_button@2x.png" width="160">
 </a>
 
-## Contributions
-* `FrogTheFrog`{.noWrap} - Creator of SRM, no longer active on SRM but currently working on the [MoonDeck Plugin](https://github.com/FrogTheFrog/moondeck)
+## Medverkande
+* `FrogTheFrog`{.noWrap} – skapade SRM. Arbetar inte längre med SRM, men utvecklar nu [insticksprogrammet MoonDeck](https://github.com/FrogTheFrog/moondeck).
 
-### Current Maintainers
-* `lontanadascienza`{.noWrap} - Updated SRM to handle heroes, posters, logos, and icons. Added the exception manager, controller management, platform parsers (Epic, GOG, Steam, etc), among many other things. Squashes bugs almost as fast as he introduces them.
-* `Zennn`{.noWrap} - Added category support, langauge localization, and the bug report server among many other things. Big boss over at [SteamGridDB](https://www.steamgriddb.com/).
-* `KenCinder`{.noWrap} - Manages and creates community parser presets and helps user setup SRM in [Discord](https://discord.gg/bnSVJrz).
+### Nuvarande underhållare
+* `lontanadascienza`{.noWrap} – lade till stöd för bakgrundsbilder, affischer, logotyper och ikoner i SRM. Lade bland annat till hantering av undantag och handkontroller samt tolkar för plattformar som Epic, GOG och Steam. Rättar buggar nästan lika snabbt som han skapar dem.
+* `Zennn`{.noWrap} – lade bland annat till stöd för kategorier och översättningar samt servern för felrapporter. Högsta hönset på [SteamGridDB](https://www.steamgriddb.com/).
+* `KenCinder`{.noWrap} – skapar och underhåller användarnas förinställningar för tolkar och hjälper användare att ställa in SRM på [Discord](https://discord.gg/bnSVJrz).
 
-### Feature Contributions
-* `dragoonDorise`{.noWrap} - Added new themes to SRM. Creator and current maintainer of [EmuDeck](https://www.emudeck.com/).
-* `alvaromunoz`{.noWrap} - Added Game Pass parser to SRM.
-* `lexarvn`{.noWrap} - Added the Amazon Games parser and the itch.io parser.
-* `CarJem`{.noWrap} - Added the manual parser.
-* `MattMckenzy`{.noWrap} - Added ability to import and export image choices.
-* `Apalatn`{.noWrap} - Added an install drive redirect option to the itch.io parser.
-* `OneMoreByte`{.noWrap} - Made itch.io parser work on linux and mac.
-* `UndarkAido`{.noWrap} - Added shortcut passthrough for Linux's .desktop shortcuts.
-* `HazardousBackup`{.noWrap} - Added option to GOG parser to parse Registry instead of GOG's DB.
+### Bidrag till funktioner
+* `dragoonDorise`{.noWrap} – lade till nya teman i SRM. Skapade och underhåller [EmuDeck](https://www.emudeck.com/).
+* `alvaromunoz`{.noWrap} – lade till Game Pass-tolken i SRM.
+* `lexarvn`{.noWrap} – lade till tolkarna för Amazon Games och itch.io.
+* `CarJem`{.noWrap} – lade till den manuella tolken.
+* `MattMckenzy`{.noWrap} – gjorde det möjligt att importera och exportera bildval.
+* `Apalatn`{.noWrap} – lade till ett alternativ i itch.io-tolken för att ange en annan installationsenhet.
+* `OneMoreByte`{.noWrap} – fick itch.io-tolken att fungera på Linux och macOS.
+* `UndarkAido`{.noWrap} – lade till stöd för att följa .desktop-genvägar på Linux till deras mål.
+* `HazardousBackup`{.noWrap} – gjorde det möjligt för GOG-tolken att läsa Windows-registret i stället för GOG:s databas.
 
-### Community
-* `HE Spoke`{.noWrap} - created a community around SRM. Creator of [Steam](https://steamcommunity.com/groups/steamrommanager) and [Discord](https://discord.gg/bnSVJrz) groups. Also helps users setup SRM in [Discord](https://discord.gg/bnSVJrz).
-* `livedeht`{.noWrap} - Helps users setup SRM with and without [EmuDeck](https://www.emudeck.com/). Current maintainer of [EmuDeck](https://www.emudeck.com/).
-* `Choko`{.noWrap} - Helps users setup SRM in [Discord](https://discord.gg/bnSVJrz).
-* `Xav83`{.noWrap} - Creator and maintainer of SRM's [Chocolatey package](https://community.chocolatey.org/packages/steam-rom-manager)
+### Gemenskapen
+* `HE Spoke`{.noWrap} – byggde upp en gemenskap kring SRM. Skapade grupperna på [Steam](https://steamcommunity.com/groups/steamrommanager) och [Discord](https://discord.gg/bnSVJrz). Hjälper också användare att ställa in SRM på [Discord](https://discord.gg/bnSVJrz).
+* `livedeht`{.noWrap} – hjälper användare att ställa in SRM med eller utan [EmuDeck](https://www.emudeck.com/). Underhåller [EmuDeck](https://www.emudeck.com/).
+* `Choko`{.noWrap} – hjälper användare att ställa in SRM på [Discord](https://discord.gg/bnSVJrz).
+* `Xav83`{.noWrap} – skapade och underhåller [Chocolatey-paketet](https://community.chocolatey.org/packages/steam-rom-manager) för SRM.
