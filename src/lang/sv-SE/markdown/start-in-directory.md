@@ -1,15 +1,15 @@
-# "Start In" directory `[supports env variables]`
+# Arbetsmapp `[stöder miljövariabler]`
 
-If `"Start In" Directory` is unset it defaults to the executable's directory. If not executable is set, it defaults to the directory of the ${filePath} variable:
+Om du lämnar `Arbetsmapp` tomt används mappen där den körbara filen finns. Om du inte har angett någon körbar fil används mappen för filen i ${filePath}:
 
-![Default "Start In" directory](../../../assets/images/default-start-in-directory.png) {.fitImage.center}
+![Förvald "arbetsmapp"](../../../assets/images/default-start-in-directory.png) {.fitImage.center}
 
-This option allows you to specify any directory you want as a "Start In" directory:
+Här kan du välja vilken mapp som ska användas som arbetsmapp:
 
-![Ner "Start In" directory](../../../assets/images/new-start-in-directory.png) {.fitImage.center}
+![Ny "arbetsmapp"](../../../assets/images/new-start-in-directory.png) {.fitImage.center}
 
-It is useful when you're using batch files to start emulator and a game, but emulator requires a specific "Start In" directory to work properly.
+Det är användbart om du startar emulatorn och spelet med en kommandofil och emulatorn behöver en särskild arbetsmapp för att fungera.
 
-## Shortcut Passthrough
+## Följ genvägens mål
 
-If you enable "Follow .lnk to destination" and your executable is a ".lnk" file, ie a shortcut, then whatever you put in this field will be overridden with the directory of the target of that shortcut. In the future, it will be overridden with the start in directory of that shortcut.
+Om du aktiverar ”Följ .lnk till målet” och den körbara filen är en .lnk-genväg används mappen där genvägens mål finns. Den ersätter värdet i det här fältet. I en framtida version kommer genvägens egen arbetsmapp att användas i stället.
