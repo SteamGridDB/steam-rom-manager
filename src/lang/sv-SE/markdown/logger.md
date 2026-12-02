@@ -1,13 +1,13 @@
-Submitting a report will upload:
+När du skickar en rapport laddas följande upp:
 
-* Your entire SRM configuration (parsers, exceptions, etc).
-* The contents of the `Event Log`.
-* The Steam VDF files that SRM modifies `[Optional]`.
+* Hela din SRM-konfiguration (tolkar, undantag med mera).
+* Innehållet i `händelseloggen`.
+* De VDF-filer i Steam som SRM ändrar `[valfritt]`.
 
-After submitting a report you can:
+När du har skickat rapporten kan du göra följande:
 
-* View the report by entering the `Report ID` into the [Logs Server](https://logs.jozen.blue).
-* DM the `Report ID` to person helping you on the [SRM Discord](https://discord.gg/bnSVJrz).
-* Delete the report from the [Logs Server](https://logs.jozen.blue) by entering the `Delete Key` instead.
+* Visa rapporten genom att ange dess `rapport-id` på [loggservern](https://logs.jozen.blue).
+* Skicka ditt `rapport-id` i ett direktmeddelande till den som hjälper dig på [SRM:s Discord-server](https://discord.gg/bnSVJrz).
+* Ta bort rapporten från [loggservern](https://logs.jozen.blue) genom att ange din `raderingsnyckel` där.
 
-*Anyone with the `Report ID` has full access to your issue report and its attached data!*
+*Alla som har ditt `rapport-id` kan se hela felrapporten och alla bifogade data!*
