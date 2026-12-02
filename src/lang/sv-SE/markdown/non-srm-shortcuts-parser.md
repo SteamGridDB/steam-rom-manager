@@ -1,29 +1,29 @@
-# Non-SRM Shortcut Parser
+# Tolk för genvägar som skapats utanför SRM
 
-This parser imports non SRM steam shortcuts into SRM so their artowrk can be managed. It does not add shortcuts, and as such is an `Artwork Only` parser. This parser requires the `User Accounts` field to be set.
+Den här tolken importerar Steam-genvägar som skapats utanför SRM så att du kan hantera deras bildmaterial. Tolken lägger inte till några genvägar och tillhör därför typen `Endast bilder`. För att använda tolken måste du fylla i fältet `Användarkonton`.
 
 ## Användarkonton
 
-Used to limit configuration to specific user accounts. In order to set user accounts, the following syntax must be used:
+Här kan du begränsa konfigurationen till vissa användarkonton. Ange användarkontona i följande format:
 
 ```
 ${...}
 ```
 
-You **must** use the username you use to **log in** into Steam **if** [use account credentials](#what-does-use-account-credentials-do) is enabled:
+**Om** [Använd kontouppgifter](#what-does-use-account-credentials-do) är aktiverat **måste** du ange det användarnamn som du använder för att **logga in** på Steam:
 
-![Account example](../../../assets/images/user-account-example.png) {.fitImage .center}
+![Exempel på ett konto](../../../assets/images/user-account-example.png) {.fitImage .center}
 
-For example, this is how you specify account for "Banana" and "Apple":
+Så här anger du till exempel kontona ”Banana” och ”Apple”:
 
 ```
 ${Banana}${Apple}
 ```
 
-You can also limit accounts by specifying their ids directly. Till exempel:
+Du kan också begränsa urvalet genom att ange kontonas id:n direkt. Exempel:
 
 ```
 ${56489124}${21987424}
 ```
 
-Would limit the search to `steam/userdata/56489124` and `steam/userdata/21987424`.
+Det begränsar sökningen till `steam/userdata/56489124` och `steam/userdata/21987424`.
