@@ -1,18 +1,18 @@
-# What is Steam's APP ID?
+# Vad är ett app-id i Steam?
 
-Steam uses APP ID to identify games. For non-Steam games they are generated using:
+Steam identifierar spel med hjälp av app-id:n. För spel utanför Steam skapas app-id:t utifrån följande uppgifter:
 
-- Executable;
-- Final app title.
+- Den körbara filen.
+- Spelets slutliga titel.
 
-If you use `RetroArch` or similar emulators to add the same game, but on different consoles, you will encounter a problem where only **one** title is added and others just disappear. This is due to duplicate APP IDs.
+Om du använder `RetroArch` eller en liknande emulator och lägger till samma spel för flera konsoler kan det hända att bara **en** titel läggs till och att de andra försvinner. Det beror på att spelen får samma app-id.
 
-## Adding identical titles from different consoles
+## Lägg till spel med samma titel för olika konsoler
 
-Steam APP ID must not be identical. This can be achieved by changing **Title modifier** value or enabling **Append arguments to executable**. Second option adds a third variable to APP ID:
+Varje genväg måste ha ett eget app-id i Steam. Ändra värdet i **Titelmodifierare** eller aktivera **Lägg till argument i sökvägen till den körbara filen** för att ge spelen olika app-id:n. Med det andra alternativet beräknas app-id:t utifrån tre uppgifter:
 
-- Executable;
-- Final app title;
-- Command line arguments.
+- Den körbara filen.
+- Spelets slutliga titel.
+- Kommandoradsargumenten.
 
-Most of the time command line will contain unique game path which should allow to generate unique APP IDs.
+Kommandoraden innehåller oftast en sökväg som är unik för spelet. Då får varje spel ett eget app-id.
