@@ -1,3 +1,3 @@
-# EA Desktop Parser
+# EA Desktop-tolk
 
-This parser imports games from the `EA Desktop` app, so that artwork can be chosen for them and they can be added into Steam. If it doesn't work it is because EA has altered the structure of their xml files, in which case please let the developers of SRM know and we will resolve the issue. 
+Den här tolken importerar spel från `EA Desktop` så att du kan välja bildmaterial och lägga till spelen i Steam. Om detta inte fungerar kan EA ha ändrat strukturen på sina XML-filer. Meddela i så fall SRM:s utvecklare så att vi kan åtgärda problemet. 
