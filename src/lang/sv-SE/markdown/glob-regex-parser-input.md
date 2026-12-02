@@ -1,53 +1,53 @@
-# Glob-regex Parser Specific Inputs
+# Inställningar för globtolken med reguljära uttryck
 
-## User's glob-regex
+## Eget globmönster med reguljärt uttryck
 
-This is where you create your glob for extracting title from file path. Please read all of [special glob characters](#special-glob-characters) if you don't know how to construct a glob.
+Ange det globmönster som ska användas för att hämta titeln ur sökvägen. Om du är osäker på hur man skriver ett globmönster kan du läsa avsnittet om [specialtecken i globmönster](#special-glob-characters).
 
-## Hur funkar det?
+## Hur fungerar det?
 
-In addition to special glob characters, glob parser requires you to enter `${/.../}`{.noWrap} variable. Parser will locate it's position inside your glob, for example:
+Utöver globmönstrets specialtecken måste du ange variabeln `${/.../}`{.noWrap}. Tolken letar upp variabelns position i ditt globmönster. Exempel:
 
-| User's glob           | Position                    |
-| --------------------- | --------------------------- |
-| `${/.+/}/*/*.txt`     | First level from the left   |
-| `{*,*/*}/${/.+/}.txt` | First level from the right  |
-| `**/${/.+/}/*.txt`    | Second level from the right |
+| Eget globmönster      | Position                  |
+| --------------------- | ------------------------- |
+| `${/.+/}/*/*.txt`     | Första nivån från vänster |
+| `{*,*/*}/${/.+/}.txt` | Första nivån från höger   |
+| `**/${/.+/}/*.txt`    | Andra nivån från höger    |
 
-After acquiring `${/.../}`{.noWrap} position, `${/.../}`{.noWrap} will be replaced with a wildcard `*`.
+När tolken har hittat positionen för `${/.../}`{.noWrap} ersätter den `${/.../}`{.noWrap} med jokertecknet `*`.
 
-## Regex post-processing
+## Efterbearbetning med reguljära uttryck
 
-After title extraction, title will be processed by a regular expression. There are 3 ways you can write a regular expression.
+När tolken har hämtat titeln bearbetar den titeln med ett reguljärt uttryck. Du kan skriva uttrycket på tre sätt.
 
-### Regular expression with no capture: `${/.+/}`{.noWrap}
+### Reguljärt uttryck utan fångstgrupper: `${/.+/}`{.noWrap}
 
-This is practically identical to "Glob" parser -- every piece of extracted title will be used.
+Det fungerar i stort sett som i globtolken. Hela den hämtade titeln används.
 
-### Regular expression with capture brackets: `${/(.+)/}`{.noWrap}
+### Reguljärt uttryck med fångstgrupper: `${/(.+)/}`{.noWrap}
 
-Multiple matches and capture groups are allowed. For example, here we have 2 match groups with multiple capture groups:
+Du kan använda flera alternativ och flera fångstgrupper. Här har uttrycket till exempel två alternativ med flera fångstgrupper:
 ```
 ${/(.*?)\s*\[USA\]\s*(.+)|(.*)/}
 ```
-First match group (from left to right) with all correct captures will be used. Furthermore, all capture groups will be **joined**.
+Alternativen prövas från vänster till höger. Det första alternativ där alla fångstgrupper matchar används. Alla fångstgrupper i det alternativet **fogas samman**.
 
-### Regular expression with capture brackets and replacement text: `${/(.+)/|...}`{.noWrap}
+### Reguljärt uttryck med fångstgrupper och ersättningstext: `${/(.+)/|...}`{.noWrap}
 
-Similar to [regular expression with capture brackets](#regular-expression-with-capture-brackets) except for how it handles captured groups. Replacement text can be used to move around captured groups. Till exempel:
+Det fungerar som ett [reguljärt uttryck med fångstgrupper](#regular-expression-with-capture-brackets), men grupperna hanteras på ett annat sätt. Med ersättningstexten kan du ändra ordningen på det som grupperna fångat. Till exempel:
 ```
 ${/(.*?)\s*\[USA\]\s*(.+)/|Second capture group: "$2" precedes the first one, which is "$1" }
 ```
-If our first capture group is `Legend of Zelda` and second one is `SUPER EDITION`, then we will get the following (not very useful) title:
+Om den första gruppen fångar `Legend of Zelda` och den andra `SUPER EDITION` får vi följande (inte särskilt användbara) titel:
 
 `Second capture group: "SUPER EDITION" precedes the first one, which is "Legend of Zelda"`
 
-Untouched text will remain by default, so if you see some trailing characters be sure to add `.*` at the end or `.*?` at the begging of regular expression.
+Text som inte matchas blir kvar. Lägg till `.*` i slutet av uttrycket för att fånga upp tecken efter matchningen, eller `.*?` i början för att fånga upp tecken före den.
 
-### Supported flags
+### Flaggor som stöds
 
-Allowed flags are `i`, `g` and `u`.
+Du kan använda flaggorna `i`, `g` och `u`.
 
 ## Begränsningar
 
-Position extraction comes with some limitations -- glob is invalid if position can not be extracted. Most of the time you will be warned about what you can't do, however, if you find a combination that is allowed, but produces incorrect titles please make an issue at [github](https://github.com/FrogTheFrog/steam-rom-manager/issues).
+Om tolken inte kan avgöra variabelns position är globmönstret ogiltigt. Oftast får du en varning om något är ogiltigt. Om du hittar en kombination som godtas men ger fel titlar får du gärna rapportera det på [GitHub](https://github.com/FrogTheFrog/steam-rom-manager/issues).
