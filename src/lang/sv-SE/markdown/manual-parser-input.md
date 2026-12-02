@@ -1,8 +1,8 @@
-# Manual Parser Specific Inputs
+# Inställningar för den manuella tolken
 
-## Manifests Directory `[Supports Environment Variables]`{.noWrap}
+## Mapp med manifestfiler `[stöder miljövariabler]`{.noWrap}
 
-The location of the json files you want to turn into steam shortcuts. `Manifests Directory` is expected to be of the form:
+Här anger du var de JSON-filer som du vill göra om till Steam-genvägar finns. Mappen i fältet `Mapp med manifestfiler` ska vara uppbyggd så här:
 
 ```
 /path/to/manifests
@@ -11,7 +11,7 @@ The location of the json files you want to turn into steam shortcuts. `Manifests
 --manifest3.json
 ...
 ```
-The names of the files do not matter. What does matter is that each `manifest.json` file is either a single title, like so:
+Det spelar ingen roll vad filerna heter. Däremot måste varje `manifest.json`-fil innehålla antingen en enskild titel, så här:
 ```json
 {
     "title": "gameTitle",
@@ -21,14 +21,14 @@ The names of the files do not matter. What does matter is that each `manifest.js
     "appendArgsToExecutable": false
 }
 ```
-Or a list of titles, like so:
+Eller en lista med titlar, så här:
 ```json
 [
   {
     "title": "gameTitle",
     "target": "game/path/target.sh",
     "startIn": "game/path",
-    "launchOptions": "--args".
+    "launchOptions": "--args",
     "appendArgsToExecutable": true
   },
   {
@@ -41,6 +41,6 @@ Or a list of titles, like so:
 ]
 ```
 
-A typical use case would be to use a single json file per game type, or per year, etc.
+Du kan till exempel använda en separat JSON-fil för varje speltyp eller varje utgivningsår.
 
-Just like for ROM parsers, `appendArgsToExecutable` determines whether `launchOptions` are appended to the shortcut `target` or appear separately as launch options in steam.
+Precis som för ROM-tolkar avgör `appendArgsToExecutable` om `launchOptions` läggs till direkt efter genvägens `target` eller visas separat i Steam som startalternativ.
