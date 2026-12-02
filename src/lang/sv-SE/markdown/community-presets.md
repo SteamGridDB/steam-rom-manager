@@ -1,10 +1,10 @@
-# Community Presets
-These are parser configurations that have been created by the SRM community and just need to be altered slightly with a few system specific parameters in order to work (usually just `ROMs Directory` and `Executable` need to be specified).
+# Användarnas förinställningar
+Det här är förinställningar för tolkar som SRM:s användare har skapat. Du behöver bara anpassa några värden för din dator, oftast `ROM-mapp` och `Körbar fil`.
 
-## Generic Parser
-The Generic Parser (search `Generic` in presets) works for a wide variety of emulators that don't need specific commandline arguments in order to work, for example:
+## Generell tolk
+Den generella tolken (sök efter `Generic` bland förinställningarna) fungerar med många emulatorer som inte behöver särskilda kommandoradsargument, till exempel:
 * Yuzu
 * Citra
-* Xenia (add `--fullscreen` in `Command Line Arguments` if desired)
+* Xenia (lägg till `--fullscreen` under `Kommandoradsargument` om du vill köra i helskärm)
 
-If you have an emulator that isn't in the list of community presets, it is probably worth a shot to try the generic parser. If it works let us know and we will add a preset for it!
+Om din emulator inte finns bland användarnas förinställningar kan det vara värt att prova den generella tolken. Berätta gärna om det fungerar så lägger vi till en förinställning för den!
