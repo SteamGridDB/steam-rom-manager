@@ -1,30 +1,30 @@
-# Special glob characters
+# Specialtecken i globmönster
 
-## Wildcards: `*`, `?`, `[...]`{.noWrap}
+## Jokertecken: `*`, `?`, `[...]`{.noWrap}
 
-- `*` -- matches **0** or **more** characters in a **single** path portion;
-- `?` -- matches exactly **1** character;
-- `[...]`{.noWrap} -- matches a range of characters. If the first character in brackets is `!` or `^` then it matches any character not in the range:
-  - `[abc]`{.noWrap} -- matches `a`, `b` or `c` characters;
-  - `[!abc]`{.noWrap} -- matches any character except for `a`, `b` or `c`;
-  - `[0-9]`{.noWrap} -- matches any character between `0` and `9` characters (all numbers);
-  - `[a-z]`{.noWrap} -- matches any character between `a` and `z` characters (lower english alphabet).
+- `*` – matchar **noll** eller **fler** tecken i **en enskild** del av sökvägen.
+- `?` matchar exakt **ett** tecken.
+- `[...]`{.noWrap} matchar ett tecken ur en viss mängd. Om det första tecknet inom hakparenteserna är `!` eller `^` matchas alla tecken utanför mängden:
+  - `[abc]`{.noWrap} matchar `a`, `b` eller `c`.
+  - `[!abc]`{.noWrap} matchar alla tecken utom `a`, `b` och `c`.
+  - `[0-9]`{.noWrap} matchar alla siffror från `0` till `9`.
+  - `[a-z]`{.noWrap} matchar alla gemena bokstäver från `a` till `z` i det engelska alfabetet.
 
-## Globstar: `**`
+## Dubbel asterisk (globstar): `**`
 
-`**` matches **0** or **more** directories and subdirectories searching for matches. If directories have a **lot** of subdirectories, it will cause performance issues. If possible, use [braced sets](#braced-sets).
+`**` matchar **noll** eller **fler** mappnivåer vid sökningen. Om mapparna innehåller **många** undermappar kan sökningen bli långsam. Använd om möjligt [alternativ inom klammerparenteser](#braced-sets).
 
-## Extended glob matchers: `!(...)`{.noWrap}, `?(...)`{.noWrap}, `+(...)`{.noWrap}, `*(...)`{.noWrap}, `@(...)`{.noWrap}
+## Utökade globmönster: `!(...)`{.noWrap}, `?(...)`{.noWrap}, `+(...)`{.noWrap}, `*(...)`{.noWrap}, `@(...)`{.noWrap}
 
-It allows to specify how to use patterns made from simple characters and wildcards. More than one pattern may be specified inside `(...)`{.noWrap} and separated with `|`.
+De här uttrycken anger hur mönster med vanliga tecken och jokertecken ska matchas. Du kan ange flera mönster inom `(...)`{.noWrap} genom att skilja dem åt med `|`.
 
-- `!(...)`{.noWrap} -- matches anything **except** one of the given pattern(s);
-- `?(...)`{.noWrap} -- matches **zero** or **one** occurrence of the given pattern(s);
-- `+(...)`{.noWrap} -- matches **one** or **more** occurrences of the given pattern(s);
-- `*(...)`{.noWrap} -- matches **zero** or **more** occurrences of the given pattern(s);
-- `@(...)`{.noWrap} -- matches **one** of the given pattern(s).
+- `!(...)`{.noWrap} matchar allt **utom** det som motsvarar något av de angivna mönstren.
+- `?(...)`{.noWrap} matchar **noll** eller **en** förekomst av något av mönstren.
+- `+(...)`{.noWrap} matchar **en** eller **flera** förekomster av de angivna mönstren.
+- `*(...)`{.noWrap} matchar **noll** eller **flera** förekomster av de angivna mönstren.
+- `@(...)`{.noWrap} matchar exakt **en** förekomst av något av mönstren.
 
-Given these files paths:
+Vi utgår från följande sökvägar:
 
 1. `dir1/file.txt`;
 1. `dir2/dir3/file.txt`;
@@ -33,34 +33,34 @@ Given these files paths:
 1. `DIR/abcabc/file.txt`;
 1. `123/aabbcc/file.txt`;
 
-here are few examples of extended glob matchers in action:
+Här är några exempel på hur utökade globmönster matchar sökvägarna i listan:
 
-| Glob patterns                        |  Matches (list numbers) |
-|:------------------------------------ | -----------------------:|
-| `@(dir[12]\|DIR)/**/*.txt`          |      `1`, `2`, `4`, `5` |
-| `!(dir[12]\|DIR)/**/*.txt`          |                `3`, `6` |
-| `*/!(*bb*)/*.txt`                    |      `2`, `3`, `4`, `5` |
-| `*/?(abc)/*.txt`                     |                     `4` |
-| `*/+(abc)/*.txt`                     |                `4`, `5` |
-| `*([a-zA-Z])/*/*.txt`                |                `4`, `5` |
-| `*([a-zA-Z])?([0-9])/*/${title}.txt` |      `2`, `3`, `4`, `5` |
-| `*([a-zA-Z])+([0-9])/*/${title}.txt` |           `2`, `3`, `6` |
-| `*([a-zA-Z])*([0-9])/*/${title}.txt` | `2`, `3`, `4`, `5`, `6` |
+| Globmönster                          | Träffar (nummer i listan) |
+|:------------------------------------ | -------------------------:|
+| `@(dir[12]\|DIR)/**/*.txt`          |        `1`, `2`, `4`, `5` |
+| `!(dir[12]\|DIR)/**/*.txt`          |                  `3`, `6` |
+| `*/!(*bb*)/*.txt`                    |        `2`, `3`, `4`, `5` |
+| `*/?(abc)/*.txt`                     |                       `4` |
+| `*/+(abc)/*.txt`                     |                  `4`, `5` |
+| `*([a-zA-Z])/*/*.txt`                |                  `4`, `5` |
+| `*([a-zA-Z])?([0-9])/*/${title}.txt` |        `2`, `3`, `4`, `5` |
+| `*([a-zA-Z])+([0-9])/*/${title}.txt` |             `2`, `3`, `6` |
+| `*([a-zA-Z])*([0-9])/*/${title}.txt` |   `2`, `3`, `4`, `5`, `6` |
 
-## Braced sets: `{...}`{.noWrap}
+## Alternativ inom klammerparenteser: `{...}`{.noWrap}
 
-It is a way to make more glob pattern sets out of one set. Braced set starts with `{` and ends with `}`, with any number of comma-delimited sections within (nested braced sets are allowed). For example, `C:/dir1/{dir2,dir3/dir4}/file.txt` will expand to:
+Med klammerparenteser kan du skapa flera globmönster från ett enda uttryck. Skriv alternativen mellan `{` och `}` och skilj dem åt med kommatecken. Du kan även nästla klammerparenteser. Exempelvis utvecklas `C:/dir1/{dir2,dir3/dir4}/file.txt` till:
 
 - `C:/dir1/dir2/file.txt`
 - `C:/dir1/dir3/dir4/file.txt`
 
-Braced sets also have less useful range syntax `{x..x}` where `x` is a single character. For example, `C:/dir1/dir{2..4}/file.txt` will expand to:
+Du kan även ange ett intervall med `{x..x}`, där varje `x` är ett enskilt tecken. Exempelvis utvecklas `C:/dir1/dir{2..4}/file.txt` till:
 
 - `C:/dir1/dir2/file.txt`
 - `C:/dir1/dir3/file.txt`
 - `C:/dir1/dir4/file.txt`
 
-Braced set is expanded **before** actual parsing, therefore can be useful to generate different subdirectories or even [extended glob matchers](#extended-glob-matchers). For example, `C:/+(a|{b),c)}/file.txt` would expand to:
+Alternativen utvecklas **före** tolkningen. På så sätt kan du ange olika undermappar eller till och med skapa [utökade globmönster](#extended-glob-matchers). Exempelvis utvecklas `C:/+(a|{b),c)}/file.txt` till:
 
 - `C:/+(a|b)/file.txt`
 - `C:/+(a|c)/file.txt`
