@@ -1,36 +1,36 @@
-# Script wrapper
+# Start via skript
 
-With **Wrap shortcut in a shell script** on, a game's Steam shortcut doesn't start the game directly. It runs a script SRM writes for the game, which:
+När **Starta genvägen via ett skalskript** är aktiverat startar inte Steam-genvägen spelet direkt. I stället körs ett skript som SRM skapar för spelet. Skriptet gör följande:
 
-1. runs your **pre-launch script**, then waits its delay;
-2. starts the game;
-3. once the game has started, waits the post-launch delay, then runs your **post-launch script**;
-4. waits until the game has exited;
-5. waits the post-exit delay, then runs your **post-exit script**.
+1. Kör ditt **skript före spelstart** och väntar sedan den tid du har angett.
+2. Startar spelet.
+3. När spelet har startat väntar det den angivna tiden och kör sedan ditt **skript efter spelstart**.
+4. Väntar tills spelet har avslutats.
+5. Väntar den angivna tiden efter avslut och kör sedan ditt **skript efter att spelet avslutats**.
 
-Since the script keeps running until the game exits, Steam shows the game as running (and counts play time) until then, even for games that start through a launcher.
+Eftersom skriptet körs tills spelet avslutas visar Steam att spelet körs och räknar speltiden ända tills dess. Det gäller även spel som startas via ett separat startprogram.
 
-All three scripts are optional, and every delay is in seconds (0 by default). On Windows, scripts are PowerShell scripts (`.ps1`; `.bat`, `.cmd` and `.exe` work too). On Linux and macOS, they're shell scripts: run directly if they're executable (so any `#!` interpreter works), otherwise with `sh`.
+Alla tre skript är valfria. Väntetiderna anges i sekunder och är som standard 0. På Windows används PowerShell-skript (`.ps1`). Även filer av typen `.bat`, `.cmd` och `.exe` fungerar. På Linux och macOS används skalskript. Om filen är körbar startas den direkt med den tolk som anges efter `#!`. Annars körs den med `sh`.
 
-## When a script fails
+## Om ett skript misslyckas
 
-A script that's missing, fails or exits with an error is **logged and skipped**: the game still starts, and the next step still runs. Every launch writes to `launch.log` in the `launch-wrappers` folder of SRM's `Config Directory`, along with your scripts' output. That's the first place to look if a script doesn't do what you expect.
+Ett skript som saknas, misslyckas eller avslutas med en felkod **loggas och hoppas över**. Spelet startar ändå och nästa steg körs som vanligt. Varje start loggas i `launch.log` i undermappen `launch-wrappers` i SRM:s `konfigurationsmapp`. Där sparas även skriptens utdata. Börja med att kontrollera loggen om ett skript inte gör det du förväntar dig.
 
-Each script runs to the end before the next step, so a post-launch script that keeps running holds up noticing that the game has exited. Start long-running tools in the background from your script.
+Varje skript måste köras klart innan nästa steg börjar. Om skriptet efter start fortsätter att köras dröjer det därför innan SRM märker att spelet har avslutats. Låt skriptet starta långvariga verktyg i bakgrunden.
 
-## What scripts get
+## Miljövariabler för skript
 
-These environment variables are set for every script:
+Följande miljövariabler är tillgängliga för alla skript:
 
-|         Variable | Value                                                                     |
-| ---------------: | :------------------------------------------------------------------------ |
-| `SRM_GAME_TITLE` | The game's title                                                          |
-|      `SRM_STAGE` | `pre-launch`, `post-launch` or `post-exit`                                |
-|    `SRM_RUN_DIR` | A folder for this launch only, for scripts to pass files to each other in |
+|         Variabel | Värde                                                                                                         |
+| ---------------: | :------------------------------------------------------------------------------------------------------------ |
+| `SRM_GAME_TITLE` | Spelets titel                                                                                                 |
+|      `SRM_STAGE` | `pre-launch`, `post-launch` eller `post-exit`                                                                 |
+|    `SRM_RUN_DIR` | En mapp som skripten kan använda för att dela filer med varandra och som är unik för just den här spelstarten |
 
-## Things to know
+## Bra att veta
 
-- The shortcut's executable becomes SRM's launch script (PowerShell on Windows, `sh` elsewhere), so turning wrapping on or off gives the games new app IDs: the next save replaces their shortcuts. Artwork and collections come along as usual.
-- Some parsers wrap their games themselves (Battle.net, and Epic with **Wait for the game to exit**). Their own steps run inside yours: after your pre-launch script, and before your post-launch and post-exit scripts.
-- On Linux, Steam would run the shell script with a forced Steam Play compatibility tool (such as Proton), which can't work. So a parser that forces one doesn't wrap its games. (Forcing a tool for a single wrapped game, from Exceptions, has the same problem.)
-- The files SRM writes (in the `launch-wrappers` folder) are rewritten every time you save to Steam, so change your parser rather than those files.
+- Genvägen pekar nu på SRM:s startskript, som körs med PowerShell på Windows och `sh` på andra system. När du aktiverar eller stänger av skriptstart får spelen därför nya app-id:n. Deras genvägar ersätts nästa gång du sparar. Bildmaterial och samlingar följer med som vanligt.
+- Vissa tolkar använder redan egna skript för att starta spelen. Det gäller Battle.net och även Epic när **Vänta tills spelet avslutas** är aktiverat. Tolkens egna steg körs efter ditt skript före spelstart men före dina skript efter spelstart och efter avslut.
+- Om du tvingar Steam att använda ett kompatibilitetsverktyg för Steam Play på Linux, till exempel Proton, försöker Steam köra skalskriptet med det verktyget. Det fungerar inte. Därför startas spelen utan skalskript om tolken kräver ett visst kompatibilitetsverktyg. (Samma problem uppstår om du under Undantag tvingar fram ett verktyg för ett enskilt spel som startas via skript.)
+- Filerna i mappen `launch-wrappers` skrivs om varje gång du sparar till Steam. Gör därför ändringarna i tolken.
