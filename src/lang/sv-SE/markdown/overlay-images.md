@@ -1,5 +1,5 @@
-# Overlay image `[supports variables]`{.noWrap}
+# Överläggsbild `[stöder variabler]`{.noWrap}
 
-Choose a local transparent image to composite over the artwork downloaded from providers.
+Välj en lokal bild med genomskinlig bakgrund som ska läggas ovanpå bildmaterialet som hämtas från bildkällorna.
 
-The selected file will be applied to the exported artwork for the chosen artwork type.
+Överläggsbilden läggs på de exporterade bilder som har den valda bildtypen.
