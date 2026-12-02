@@ -1,41 +1,41 @@
-# User Exceptions
-## What not to use this for
-This tool can be used to define per app exceptions that over rule the parsers. It should not be used to accomplish bulk tasks. For example, removing the colon character from titles can be accomplished via the title modifier `${/:/|${title}|}` and should not be done here. If a command line argument is common to every parsed app, then use the command line argument field - do not create a bunch of entries here!
+# Användarundantag
+## När passar undantag?
+Här kan du skapa undantag för enskilda program. Undantagen har företräde framför tolkarnas inställningar. Om samma ändring gäller många program bör du använda tolkens inställningar. Om du till exempel vill ta bort kolon från titlar använder du titelmodifieraren `${/:/|${title}|}`. Om alla program som tolken hittar behöver samma kommandoradsargument anger du det i fältet för kommandoradsargument. Då slipper du skapa ett undantag för varje program.
 
-## Extracted Title - *Mandatory*
-The only mandatory exception field is `Extracted Title`. Once this is specified and the exception is saved, any game that matches will have its fields overridden by any non-blank exception fields (if left blank, the exception fields do nothing).
+## Extraherad titel – *obligatoriskt*
+`Extraherad titel` är det enda obligatoriska fältet i ett undantag. När du har angett titeln och sparat undantaget ersätts motsvarande värden för alla spel som matchar. Bara de undantagsfält som du har fyllt i påverkar spelet.
 
-The `Extracted Title` field matches in two ways:
+Fältet `Extraherad titel` kan matchas på två sätt:
 
-* Based on the `Exception ID` (found by running test parser). For example if the game were `Portal 1` and its `Exception ID` was `12345` then you might put `Portal 1 ${id:12345}`. If the `Exception ID` is present then it doesn't matter what label you put in front of it, but for readability and searchability it's nice to put the game's actual name in front of the `Exception ID`.
-* Based on the `Extracted Title` (found by running test parser). For example if the `Extracted Title` were `Portal 2` you would put `Portal 2`.
+* Med `undantags-id`. Du hittar det genom att testa tolken. Om spelet heter `Portal 1` och har `undantags-id` `12345` kan du till exempel ange `Portal 1 ${id:12345}`. När du anger ett `undantags-id` kan du skriva vad du vill framför det. Skriv gärna spelets namn före dess `undantags-id` så blir det lättare att läsa och söka i listan.
+* Med `extraherad titel`. Du hittar den genom att testa tolken. Om den `extraherade titeln` är `Portal 2` anger du `Portal 2`.
 
-Thus you can either have an exception that applies to all games with the same name or an exception that applies only to an exact game (`Exception ID`s are unique). The reason for this is primarily backwards compatibility -- SRM formerly matched only on the `Extracted Title`.
+Ett undantag kan alltså gälla alla spel med samma namn eller ett enda spel, eftersom varje `undantags-id` är unikt. Detta är främst till för bakåtkompatibilitet. Tidigare matchade SRM bara den `extraherade titeln`.
 
-Exceptions generated from `Add Games` will always be in the form `Extracted Title ${id:XXXXXX}`.
+Undantag som skapas under `Lägg till spel` har alltid formatet `Extraherad titel ${id:XXXXXX}`.
 
-## New Display Title
+## Ny visningstitel
 
-This is the title that will display in Steam. It will not be used to search for images.
+Den här titeln visas i Steam. Den används inte för att söka efter bilder.
 
-## New Search Title
+## Ny söktitel
 
-This is the title that will be used to search for images on [SteamGridDB](https://www.steamgriddb.com). There are two options for overriding it:
+Den här titeln används för att söka efter bilder på [SteamGridDB](https://www.steamgriddb.com). Du kan ändra sökningen på två sätt:
 
-* Specify the new search title as whatever text you want.
-* Specify the exact game id to pull images from. For example to get images for the game [Flow](https://www.steamgriddb.com/game/5254019) which has SteamGridDB url `https://www.steamgriddb.com/game/5254019` you would put `${gameid:5254019}`.
+* Ange valfri text som ny söktitel.
+* Ange exakt vilket spel-id bilderna ska hämtas från. Spelet [Flow](https://www.steamgriddb.com/game/5254019) har till exempel adressen `https://www.steamgriddb.com/game/5254019` på SteamGridDB. Ange `${gameid:5254019}` för att hämta bilder till det spelet.
 
-## New Commandline Args
+## Nya kommandoradsargument
 
-Custom commandline arguments like `--fullscreen`, etc, that can be applied to a specific title. These only override the arguments field of the Steam shortcut and are never appended to the executable.
+Här kan du ange kommandoradsargument som `--fullscreen` för en enskild titel. De ersätter bara innehållet i Steam-genvägens argumentfält och läggs aldrig till i sökvägen till den körbara filen.
 
-## Exclude Title
+## Uteslut titel
 
-The ability to exclude individual titles from being added to Steam. This allows you to keep titles that you don't want in Steam in the same folder as the rest of your games.
+Här kan du välja enskilda titlar som inte ska läggas till i Steam. Därmed kan du ha spel som du inte vill lägga till i Steam i samma mapp som dina andra spel.
 
-## Local Artwork Only
+## Endast lokala bilder
 
-Don't fetch artwork from remote providers (e.g. [steamgriddb](https://www.steamgriddb.com)). Useful when SGDB is incorrectly matching the game or you just don't like any of the artwork available for it.
+Hämta inget bildmaterial från externa leverantörer som [SteamGridDB](https://www.steamgriddb.com). Det är användbart om SteamGridDB hittar fel spel eller om du inte gillar någon av bilderna som finns för spelet.
 
 ## Anpassade variabler
-The task of overriding specific titles can also be accomplished by manually editing the custom variables JSON file and using appropriate variables in the `Title Modifier` parser field. It is recommended, however, that you use this tool instead since the custom variables JSON file will be updated over time and your edits may be overwritten.
+Du kan också ersätta enskilda titlar genom att själv redigera JSON-filen med anpassade variabler och använda variablerna i tolkens fält `Titelmodifierare`. Vi rekommenderar att du använder undantag för detta eftersom JSON-filen med anpassade variabler kan uppdateras så att dina ändringar skrivs över.
