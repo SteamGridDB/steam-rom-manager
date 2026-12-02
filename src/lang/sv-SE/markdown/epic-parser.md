@@ -1,12 +1,12 @@
-# Epic Games Parser
+# Epic Games-tolk
 
-This parser imports games from the [Epic Games Store](https://store.epicgames.com/en-US/) so that artwork can be chosen for them and they can be added into Steam.
+Tolken importerar spel från [Epic Games Store](https://store.epicgames.com/en-US/) så att du kan välja bildmaterial för dem och lägga till dem i Steam.
 
-If it doesn't work it is because Epic has altered the structure of their game manifests, in this case please let the developers of SRM know and we will resolve the issue.
+Om importen inte fungerar har Epic ändrat strukturen på spelens manifestfiler. Meddela då SRM:s utvecklare så att vi kan åtgärda problemet.
 
-In order for this parser to work with the open source Epic alternative [Legendary](https://github.com/derrod/legendary), [EGL sync must be enabled in Legendary](https://github.com/derrod/legendary/discussions/276#discussioncomment-709748) (this creates the appropriate files for the parser to read, and does not require the `Epic Games Store` to be installed).
+Om du vill använda tolken med [Legendary](https://github.com/derrod/legendary), ett alternativ till Epic med öppen källkod, [måste EGL-synkronisering vara aktiverad i Legendary](https://github.com/derrod/legendary/discussions/276#discussioncomment-709748). Då skapas de filer som tolken behöver utan att du behöver installera `Epic Games Store`.
 
-That said, there is also a `Legendary` parser in SRM which works right out of the box.
+SRM har också en särskild tolk för `Legendary` som fungerar utan ytterligare inställningar.
 
 ## Kompatibilitet
-This parser is currently functional on `Windows` and `Mac OS` systems only. On `Mac OS` it is not possible to launch from the Epic Store, so that toggle should remain disabled.
+Tolken fungerar för närvarande bara på `Windows` och `macOS`. På `macOS` går det inte att starta spel via Epic Games Store. Låt därför alternativet vara avstängt.
