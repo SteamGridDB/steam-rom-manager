@@ -1,8 +1,8 @@
-# Command line arguments `[supports variables]`{.noWrap}
+# Kommandoradsargument `[stöder variabler]`{.noWrap}
 
-Arguments which are appended to executable to produce final shortcut. Most of the time you will want to set it using provided parser variables.
+Argument som läggs till efter den körbara filen i den färdiga genvägen. Oftast är det enklast att ange argumenten med hjälp av tolkens variabler.
 
-## Examples By System
+## Exempel för olika system
 
 ### RetroArch
 
@@ -10,13 +10,13 @@ Arguments which are appended to executable to produce final shortcut. Most of th
 -L cores${/}YOUR_CORE.dll "${filePath}"
 ```
 
-### Cemu (WiiU)
+### Cemu (Wii U)
 
 ```
 -f -g "${filePath}"
 ```
 
-### Dolphin Emu (Gamecube and Wii)
+### Dolphin (GameCube och Wii)
 
 ```
 --exec="${filePath}" --batch --confirm=false
@@ -40,7 +40,7 @@ Arguments which are appended to executable to produce final shortcut. Most of th
 "${filePath}"
 ```
 
-### mGBA (Gameboy, Gameboy Color, and Gameboy Advance)
+### mGBA (Game Boy, Game Boy Color och Game Boy Advance)
 
 ```
 -f "${filePath}"
@@ -52,7 +52,7 @@ Arguments which are appended to executable to produce final shortcut. Most of th
 "${filePath}" -video fullscreen bpp : 16 -video fullscreen width : 1024 -video fullscreen height : 768 -preferences fullscreen on start : yes -view size fullscreen : stretched
 ```
 
-### higan (NES/Famicom, SNES/Famicom, Gameboy, Gameboy Color, Gameboy Advance)
+### higan (NES/Famicom, SNES/Super Famicom, Game Boy, Game Boy Color och Game Boy Advance)
 
 ```
 "${filePath}"
@@ -64,143 +64,143 @@ Arguments which are appended to executable to produce final shortcut. Most of th
 -config nullDC_GUI:Fullscreen=1 -config ImageReader:DefaultImage="${filePath}"
 ```
 
-### Kega Fusion (Sega Genesis and Sega 32X)
+### Kega Fusion (Sega Genesis och Sega 32X)
 
 ```
 "${filePath}" -gen -auto -fullscreen
 ```
 
-### RPCS3 (Sony Playstation 3)
+### RPCS3 (Sony PlayStation 3)
 
 ```
 "${filePath}"
 ```
 
-### PCSX2 (Sony Playstation 2)
+### PCSX2 (Sony PlayStation 2)
 
 ```
 --fullscreen --nogui "${filePath}"
 ```
 
-### PCSX-R (Sony Playstation 1)
+### PCSX-R (Sony PlayStation 1)
 
 ```
 -nogui -cdfile "${filePath}"
 ```
 
-### ePSXe (Sony Playstation 1)
+### ePSXe (Sony PlayStation 1)
 
 ```
 -f -nogui -loadbin "${filePath}"
 ```
 
-### Xebra (Sony Playstation 1)
+### Xebra (Sony PlayStation 1)
 
 ```
 -IMAGE "${filePath}" -RUN1 -FULL
 ```
 
-### Mednafen (Sony Playstation 1, NES/Famicom, SNES/Super Famicom, etc.)
+### Mednafen (bland annat Sony PlayStation 1, NES/Famicom och SNES/Super Famicom)
 
 ```
 "${filePath}"
 ```
 
-### PPSSPP (Sony Playstation Portable)
+### PPSSPP (Sony PlayStation Portable)
 
 ```
 "${filePath}"
 ```
 
-## What does "Append arguments to executable" do?
+## Vad gör alternativet ”Lägg till argument efter den körbara filen”?
 
-Instead of adding arguments to Steam's launch options:
+Normalt läggs argumenten till i Steams startalternativ:
 
-![Not appended arguments](../../../assets/images/cmd-not-appended.png) {.fitImage.center}
+![Argument i startalternativen](../../../assets/images/cmd-not-appended.png) {.fitImage.center}
 
-arguments are appended to target as shown below:
+Med alternativet aktiverat läggs argumenten i stället till efter genvägens mål, som i exemplet nedan:
 
-![Appended arguments](../../../assets/images/cmd-appended.png) {.fitImage.center}
+![Argument i målfältet](../../../assets/images/cmd-appended.png) {.fitImage.center}
 
-This setting is used to influence Steam's APP ID.
+Inställningen påverkar Steams app-id.
 
-## Directory variables
+## Mappvariabler
 
-| Variable (case-insensitive) | Corresponding value                       |
-| ---------------------------:|:----------------------------------------- |
-|                 `${exeDir}` | Executable directory                      |
-|                 `${romDir}` | ROMs directory                            |
-|               `${steamDir}` | Steam directory                           |
-|             `${startInDir}` | "StartIn" directory                       |
-|                `${fileDir}` | Files returned by a parser or a directory |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                 |
+| -----------------------------:|:--------------------------------- |
+|                   `${exeDir}` | Mappen med den körbara filen      |
+|                   `${romDir}` | ROM-mapp                          |
+|                 `${steamDir}` | Steam-mapp                        |
+|               `${startInDir}` | Arbetsmapp                        |
+|                  `${fileDir}` | Fil eller mapp som tolken hittade |
 
-In case executable directory input is left **empty**, `${exeDir}`{.noWrap} is equal to `${fileDir}`{.noWrap}. Moreover, if "StartIn" directory is left **empty**, `${startInDir}`{.noWrap} is equal to `${exeDir}`{.noWrap}.
+Om du lämnar fältet för den körbara filen **tomt** får `${exeDir}`{.noWrap} samma värde som `${fileDir}`{.noWrap}. Om du lämnar fältet för arbetsmappen **tomt** får `${startInDir}`{.noWrap} samma värde som `${exeDir}`{.noWrap}.
 
-## Name variables
+## Namnvariabler
 
-| Variable (case-insensitive) | Corresponding value                                             |
-| ---------------------------:|:--------------------------------------------------------------- |
-|                `${exeName}` | Name of executable (without extension)                          |
-|               `${fileName}` | Name of file which was returned by a parser (without extension) |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                                   |
+| -----------------------------:|:--------------------------------------------------- |
+|                  `${exeName}` | Den körbara filens namn utan filändelse             |
+|                 `${fileName}` | Namnet på filen som tolken hittade, utan filändelse |
 
-In case executable directory input is left **empty**, `${exeName}`{.noWrap} is equal to `${fileName}`{.noWrap}.
+Om du lämnar fältet för den körbara filen **tomt** får `${exeName}`{.noWrap} samma värde som `${fileName}`{.noWrap}.
 
-## Extension variables
+## Variabler för filändelser
 
-| Variable (case-insensitive) | Corresponding value                                           |
-| ---------------------------:|:------------------------------------------------------------- |
-|                 `${exeExt}` | Extension of executable (with a dot)                          |
-|                `${fileExt}` | Extension of file which was returned by a parser (with a dot) |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                                         |
+| -----------------------------:|:--------------------------------------------------------- |
+|                   `${exeExt}` | Den körbara filens filändelse, inklusive punkt            |
+|                  `${fileExt}` | Filändelsen för filen som tolken hittade, inklusive punkt |
 
-In case executable directory input is left **empty**, `${exeExt}`{.noWrap} is equal to `${fileExt}`{.noWrap}.
+Om du lämnar fältet för den körbara filen **tomt** får `${exeExt}`{.noWrap} samma värde som `${fileExt}`{.noWrap}.
 
-## Path variables
+## Sökvägsvariabler
 
-| Variable (case-insensitive) | Corresponding value                                |
-| ---------------------------:|:-------------------------------------------------- |
-|                `${exePath}` | Full path to an executable                         |
-|               `${filePath}` | Full path to a file which was returned by a parser |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                                |
+| -----------------------------:|:------------------------------------------------ |
+|                  `${exePath}` | Fullständig sökväg till den körbara filen        |
+|                 `${filePath}` | Fullständig sökväg till filen som tolken hittade |
 
-In case executable directory input is left **empty**, `${exePath}`{.noWrap} is equal to `${filePath}`{.noWrap}.
+Om du lämnar fältet för den körbara filen **tomt** får `${exePath}`{.noWrap} samma värde som `${filePath}`{.noWrap}.
 
-## Parser variables
+## Tolkvariabler
 
-| Variable (case-insensitive) | Corresponding value                              |
-| ---------------------------:|:------------------------------------------------ |
-|                  `${title}` | Extracted title                                  |
-|          `${shortcutTitle}` | Title after shortcut passthrough                 |
-|    `${customVariableTitle}` | Title after custom variable application          |
-|             `${fuzzyTitle}` | Title after fuzzy matching                       |
-|             `${finalTitle}` | Title which was the end result of title modifier |
+| Variabel (skiftlägesokänslig) | Motsvarande värde                                 |
+| -----------------------------:|:------------------------------------------------- |
+|                    `${title}` | Extraherad titel                                  |
+|            `${shortcutTitle}` | Titeln efter att en eventuell genväg har följts   |
+|      `${customVariableTitle}` | Titeln efter att egna variabler har tillämpats    |
+|               `${fuzzyTitle}` | Titeln efter ungefärlig matchning                 |
+|               `${finalTitle}` | Titeln efter att titelmodifieraren har tillämpats |
 
-The title variables are the steps of the title waterfall, in order. A step that doesn't change the title has the title of the step before it: for example, if fuzzy matching **fails** or is **disabled**, `${fuzzyTitle}`{.noWrap} is equal to `${customVariableTitle}`{.noWrap} (which is `${title}`{.noWrap} unless a custom variable or shortcut passthrough changed it).
+Titelvariablerna motsvarar i tur och ordning stegen i titelbearbetningen. Om ett steg inte ändrar titeln behålls titeln från föregående steg. Om den ungefärliga matchningen **misslyckas** eller är **avstängd** får till exempel `${fuzzyTitle}`{.noWrap} samma värde som `${customVariableTitle}`{.noWrap}. Det är i sin tur samma som `${title}`{.noWrap}, såvida inte en egen variabel eller en genväg har ändrat titeln.
 
 ## Funktionsvariabler
 
-|                                 Variable (case-insensitive) | Corresponding function                                                                                                 |
-| -----------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------- |
-|                 `${regex\|input\|substitution(optional)}` | Executes regex on input. Supports `u`, `g` and `i` flags (captured groups are joined, unless substitution is provided) |
-|                                             `${uc\|input}` | Uppercase variable. Transforms input to uppercase                                                                      |
-|                                             `${lc\|input}` | Lowercase variable. Transforms input to lowercase                                                                      |
-|                                       `${cv:group\|input}` | Change input with matched custom variable (group is optional)                                                          |
-|                                            `${rdc\|input}` | Replace diacritic input characters with their latin equivalent                                                         |
-| `${os:[win\|mac\|linux]\|on match\|no match(optional)}` | If OS matches, uses `on match` value or `no match` otherwise                                                           |
+|                               Variabel (skiftlägesokänslig) | Motsvarande funktion                                                                                                                              |
+| -----------------------------------------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------- |
+|                 `${regex\|input\|substitution(optional)}` | Tillämpar det reguljära uttrycket på indatan. Stöder flaggorna `u`, `g` och `i`. Om du inte anger en ersättning sammanfogas de fångade grupperna. |
+|                                             `${uc\|input}` | Variabel för versaler. Omvandlar indatan till versaler                                                                                            |
+|                                             `${lc\|input}` | Variabel för gemener. Omvandlar indatan till gemener                                                                                              |
+|                                       `${cv:group\|input}` | Ändrar indatan med den egna variabel som matchar. Du kan ange en grupp.                                                                           |
+|                                            `${rdc\|input}` | Ersätter bokstäver med diakritiska tecken med motsvarande grundbokstäver                                                                          |
+| `${os:[win\|mac\|linux]\|on match\|no match(optional)}` | Om operativsystemet matchar används värdet `on match`. Annars används `no match`.                                                                 |
 
-### Function variable example
+### Exempel på funktionsvariabler
 
-Let's say that `${title}` variable equals to `Pokémon (USA) (Disc 1).iso`. Then these variables:
+Anta att variabeln `${title}` har värdet `Pokémon (USA) (Disc 1).iso`. Då får följande uttryck:
 
 ```
-${/.*/|${title}}                           //Matches everything
-${/(.*)/|${title}}                         //Captures everything
-${/(\(.*?\))/|${title}|}                   //Captures all brackets and substitutes with nothing
-${/(\(Disc\s?[0-9]\))/|${title}}           //Captures "Disc..." part
-${uc|${/(\(Disc\s?[0-9]\))/|${title}}}     //Captures "Disc..." part and transforms it to uppercase
-${rdc|${title}}                            //Replace diacritic characters (in this case: é -> e)
-file${os:linux|.so|${os:win|.dll}}         //Selects correct file extension for OS
+${/.*/|${title}}                           //Matchar allt
+${/(.*)/|${title}}                         //Fångar allt
+${/(\(.*?\))/|${title}|}                   //Fångar alla parenteser med innehåll och ersätter dem med en tom sträng
+${/(\(Disc\s?[0-9]\))/|${title}}           //Fångar delen med ”Disc…”
+${uc|${/(\(Disc\s?[0-9]\))/|${title}}}     //Fångar delen med ”Disc…” och gör om den till versaler
+${rdc|${title}}                            //Ersätter bokstäver med diakritiska tecken med grundbokstaven (här: é -> e)
+file${os:linux|.so|${os:win|.dll}}         //Väljer rätt filändelse för operativsystemet
 ```
 
-will be replaced with these:
+dessa värden:
 
 ```
 Pokémon (USA) (Disc 1).iso
@@ -210,10 +210,10 @@ Pokémon.iso
 (DISC 1)
 Pokemon (USA) (Disc 1).iso
 
---On linux:
+--På Linux:
 file.so
---On Windows:
+--På Windows:
 file.dll
---On Mac OS:
+--På macOS:
 file
 ```
