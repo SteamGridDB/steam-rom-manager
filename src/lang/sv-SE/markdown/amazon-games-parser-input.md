@@ -1,8 +1,8 @@
-# Amazon Games Parser Specific Inputs
+# Inställningar för Amazon Games-tolken
 
-## Amazon Games Path Override
-By default Steam ROM Manager assumes your Amazon Games installation is located at `C:\Users\&#060;username&#062;\AppData\Local\Amazon Games\App\Amazon Games.exe`. This field allows you to override that path if your Amazon Games installation is elsewhere.
+## Anpassad sökväg till Amazon Games
+Som standard utgår Steam ROM Manager från att Amazon Games är installerat i `C:\Users\&#060;username&#062;\AppData\Local\Amazon Games\App\Amazon Games.exe`. Om du har installerat Amazon Games någon annanstans kan du ange sökvägen här.
 
-## Launch Via Amazon Games
+## Starta via Amazon Games
 
-What it sounds like, this toggle let's you set whether games will launch via Amazon Games or directly.
+Välj om spelen ska startas via Amazon Games eller direkt.
