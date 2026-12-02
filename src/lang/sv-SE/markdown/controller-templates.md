@@ -1,26 +1,26 @@
-# Controller Templates
-Controller templates allow you to configure the button layout per controller and per parser.
+# Handkontrollmallar
+Med handkontrollmallar kan du välja knapplayout för varje handkontroll och tolk.
 
-You may want to disable `Cloud Synchronization` in Steam to avoid having your SRM assigned controller configs get overwritten. You may find the setting under `Steam > Settings > Cloud`.
+Du kan stänga av `molnsynkroniseringen` i Steam för att förhindra att Steam skriver över de handkontrollinställningar som SRM har tilldelat. Du hittar inställningen under `Steam > Inställningar > Moln`.
 
-To make a custom template:
-* Open Steam.
-* Connect the controller you want to configure a template for.
-* Right click on any game and hit `Manage > Controller Layout`.
-* Configure the buttons as you see fit.
-* Hit `Export Config` then `Save new template binding`.
-* Name the template in the form: `Template Title (SRM)`. You must end the name with `(SRM)` or SRM will not pick up the template.
-* Repeat for as many different types of controller as you want to configure.
+Så här skapar du en egen mall:
+* Öppna Steam.
+* Anslut handkontrollen som du vill skapa mallen för.
+* Högerklicka på ett spel och välj `Hantera > Handkontrollslayout`.
+* Ställ in knapparna som du vill ha dem.
+* Välj `Exportera konfiguration` och sedan `Spara ny mallbindning`.
+* Ge mallen ett namn i formatet `Mallnamn (SRM)`. Namnet måste sluta med `(SRM)` för att SRM ska hitta mallen.
+* Upprepa stegen för varje typ av handkontroll som du vill konfigurera.
 
-In the SRM parser:
-* Hit `Re-Fetch Controller Templates` to pull templates for all controller types from steam. This will clear your currently selected template if it is not one of the templates available in Steam.
+I SRM:s tolk:
+* Välj `Hämta handkontrollmallar igen` för att hämta mallarna för alla typer av handkontroller från Steam. Om den valda mallen inte längre finns i Steam rensas ditt val.
 
-Currently, SRM pulls all of the default (Valve made) templates for each controller as well as all of the user defined templates that end in `(SRM)`.
+För varje handkontroll hämtar SRM både Valves standardmallar och alla användarskapade mallar vars namn slutar med `(SRM)`.
 
-* Select your templates and save the parser. The controller configsets will be applied once you hit `Save to Steam` in the Add Games.
+* Välj dina mallar och spara tolken. Handkontrollinställningarna börjar gälla när du väljer `Spara i Steam` under Lägg till spel.
 
-* To unset controller configs, you may either `Remove All Added App Entries` from global settings (this deletes all SRM made changes to your steam data) or hit `Unset All Controllers` in the parser (this only removes controller settings for the steam directory and user specified in that parser).
+* Du kan återställa handkontrollinställningarna på två sätt. `Ta bort alla tillagda spel och handkontrollinställningar` i de allmänna inställningarna ångrar alla ändringar som SRM har gjort i dina Steam-data. `Ta bort tolkens handkontrolltilldelningar` tar bara bort handkontrollinställningarna för den Steam-mapp och användare som anges i tolken.
 
-Once this is done you can parse and add games to steam as usual, and the templates will be applied to all the titles in the parser.
+Därefter kan du söka efter spel och lägga till dem i Steam som vanligt. Mallarna används för alla titlar som tolken hittar.
 
 
