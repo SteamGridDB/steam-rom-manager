@@ -75,9 +75,9 @@ export class QuiverLauncherParser implements GenericParser {
     });
   }
 
-  // Quiver 4's own rules (lib.rs): QUIVER_DATA, else `data` beside a portable
-  // copy (portable.txt), else %APPDATA%\com.quiverlauncher.app. The portable
-  // zip ships QuiverLauncher.exe, the installer quiver-launcher.exe.
+  // Quiver 4's own rules (lib.rs): `data` beside a portable copy (portable.txt),
+  // else %APPDATA%\com.quiverlauncher.app. The portable zip ships
+  // QuiverLauncher.exe, the installer quiver-launcher.exe.
   private findQuiver4(quiverDir: string) {
     const portable = fs.existsSync(path.join(quiverDir, "portable.txt"));
     const exe = path.join(
@@ -86,11 +86,9 @@ export class QuiverLauncherParser implements GenericParser {
     );
     const appData =
       process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming");
-    const dataDir =
-      process.env.QUIVER_DATA ||
-      (portable
-        ? path.join(quiverDir, "data")
-        : path.join(appData, "com.quiverlauncher.app"));
+    const dataDir = portable
+      ? path.join(quiverDir, "data")
+      : path.join(appData, "com.quiverlauncher.app");
     if (
       fs.existsSync(exe) &&
       fs.existsSync(path.join(dataDir, "installs.json"))
