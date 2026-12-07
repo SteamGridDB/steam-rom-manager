@@ -1,0 +1,160 @@
+import { afterAll, describe, expect, it, vi } from "vitest";
+import * as fs from "fs";
+import * as path from "path";
+import { QuiverLauncherParser } from "../../src/lib/parsers/quiver-launcher.parser";
+import { tempDir, writeFiles } from "../helpers/fixtures";
+
+// The parser only runs on Windows; its file reading works anywhere.
+vi.mock("os", async (importOriginal) => {
+  const os = await importOriginal<typeof import("os")>();
+  const windows = { ...os, type: () => "Windows_NT" };
+  return { ...windows, default: windows };
+});
+
+const root = tempDir("quiver");
+afterAll(() => fs.rmSync(root, { recursive: true, force: true }));
+
+const writeJson = (file: string, data: unknown) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data));
+};
+const parse = (dir: string, inputs: object = {}) =>
+  new QuiverLauncherParser().execute([], {
+    quiverLauncherDir: dir,
+    ...inputs,
+  });
+
+describe("Quiver Launcher 4 parser", () => {
+  const quiver = path.join(root, "q4");
+  const data = path.join(quiver, "data");
+  const kept = path.join(root, "kept", "XC2");
+  const dusk = path.join(data, "apps", "Dusk");
+  const chosen = path.join(root, "kept", "Chosen");
+  writeFiles(quiver, ["QuiverLauncher.exe", "portable.txt"]);
+  writeFiles(kept, ["xc2_boot.exe", "other.exe"]);
+  writeFiles(dusk, ["crashpad_handler.exe", "dusklight.exe"]);
+  writeFiles(chosen, ["top.exe", "bin/game.exe"]);
+  writeJson(path.join(data, "installs.json"), {
+    k1: { dir: kept, folder: "XC2", executables: ["xc2_boot.exe"] },
+    k2: { folder: "Dusk", executables: [] },
+    k3: {
+      dir: chosen,
+      folder: "C",
+      executables: [],
+      launch: { executable: "bin/game.exe" },
+    },
+    "github:me/gone": {
+      dir: path.join(root, "gone"),
+      folder: "G",
+      executables: [],
+    },
+  });
+  writeJson(path.join(data, "catalog.json"), {
+    k1: {
+      id: "k1",
+      name: "Xenoblade Chronicles 2",
+      projectName: "XC2 NS2 Recomp",
+    },
+    k2: {
+      id: "k2",
+      name: "The Legend of Zelda: Twilight Princess",
+      projectName: "Dusklight",
+    },
+    k3: { id: "k3", name: "Chosen Game", projectName: "Chosen" },
+  });
+  writeJson(path.join(data, "library.json"), [
+    { id: "github:me/gone", slug: "", custom: { name: "Gone Game" } },
+  ]);
+  // A Quiver 3 library left in the folder Quiver 4 was extracted into.
+  writeJson(path.join(quiver, "apps.json"), {
+    apps: [{ name: "Old", folderName: "Old" }],
+  });
+
+  it("starts the games directly, as Quiver would pick them", async () => {
+    const { success, failed } = await parse(quiver);
+    expect(success).toEqual([
+      {
+        extractedTitle: "Xenoblade Chronicles 2",
+        filePath: path.join(kept, "xc2_boot.exe"),
+      },
+      {
+        extractedTitle: "The Legend of Zelda: Twilight Princess",
+        filePath: path.join(dusk, "dusklight.exe"),
+      },
+      {
+        extractedTitle: "Chosen Game",
+        filePath: path.join(chosen, "bin", "game.exe"),
+      },
+    ]);
+    expect(failed).toEqual([
+      `Gone Game: not installed (${path.join(root, "gone")} does not exist)`,
+    ]);
+  });
+
+  it("starts the games through Quiver in launcher mode", async () => {
+    const parsed = await parse(quiver, { quiverLauncherMode: true });
+    expect(parsed.executableLocation).toBe(
+      path.join(quiver, "QuiverLauncher.exe"),
+    );
+    expect(
+      parsed.success.map((app) => [app.filePath, app.launchOptions]),
+    ).toEqual([
+      [kept, '--launch "k1"'],
+      [dusk, '--launch "k2"'],
+      [chosen, '--launch "k3"'],
+    ]);
+  });
+
+  it("finds an installed Quiver's library in %APPDATA%", async () => {
+    const installed = path.join(root, "installed");
+    const appData = path.join(root, "AppData", "Roaming");
+    writeFiles(installed, ["quiver-launcher.exe"]);
+    writeJson(path.join(appData, "com.quiverlauncher.app", "installs.json"), {
+      k1: { dir: kept, folder: "XC2", executables: ["xc2_boot.exe"] },
+    });
+    writeJson(path.join(appData, "com.quiverlauncher.app", "catalog.json"), {
+      k1: { id: "k1", name: "Xenoblade Chronicles 2" },
+    });
+    vi.stubEnv("APPDATA", appData);
+    try {
+      const parsed = await parse(installed, { quiverLauncherMode: true });
+      expect(parsed.executableLocation).toBe(
+        path.join(installed, "quiver-launcher.exe"),
+      );
+      expect(parsed.success).toHaveLength(1);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});
+
+describe("Quiver Launcher 3 parser", () => {
+  const quiver = path.join(root, "q3");
+  writeFiles(path.join(quiver, "Games", "A"), ["a.exe"]);
+  writeJson(path.join(quiver, "settings.json"), { AppsPath: "Games" });
+  writeJson(path.join(quiver, "apps.json"), {
+    apps: [{ name: "Game A", folderName: "A" }],
+  });
+
+  it("reads apps.json, with AppsPath relative to Quiver's folder", async () => {
+    const { success } = await parse(quiver);
+    expect(success).toEqual([
+      {
+        extractedTitle: "Game A",
+        filePath: path.join(quiver, "Games", "A", "a.exe"),
+      },
+    ]);
+  });
+
+  it("can't launch through Quiver 3", async () => {
+    await expect(parse(quiver, { quiverLauncherMode: true })).rejects.toMatch(
+      /needs Quiver Launcher 4/,
+    );
+  });
+
+  it("rejects a folder with no Quiver library", async () => {
+    await expect(parse(path.join(root, "kept"))).rejects.toMatch(
+      /Could not find a Quiver Launcher library/,
+    );
+  });
+});
