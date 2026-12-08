@@ -7,7 +7,7 @@ export * from "./gog-galaxy.parser";
 export * from "./steam.parser";
 export * from "./itch-io.parser";
 export * from "./amazon-games.parser";
-export * from "./uplay.parser";
+export { UPlayParser } from "./uplay.parser";
 export * from "./manual.parser";
 export { UWPParser } from "./UWP.parser";
 export * from "./legendary.parser";
