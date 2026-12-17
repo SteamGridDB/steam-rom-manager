@@ -106,37 +106,38 @@
     </div>
   </div>
   <div class="excludesLower" *ngIf="showExcludes">
-    <div class="title">
-      <span>{{ lang.exclude.putBackTitles }}</span>
-      <div class="button" (click)="putBackSetAll(true)">
-        <span>{{ lang.exclude.all }}</span>
+    <div class="excludesHeader">
+      <div class="title">
+        <span>{{ lang.exclude.putBackTitles }}</span>
+        <div class="button" (click)="putBackSetAll(true)">
+          <span>{{ lang.exclude.all }}</span>
+        </div>
+        <div class="button" (click)="putBackSetAll(false)">
+          <span>{{ lang.exclude.none }}</span>
+        </div>
       </div>
-      <div class="button" (click)="putBackSetAll(false)">
-        <span>{{ lang.exclude.none }}</span>
+      <div class="excludeSearch">
+        <ng-text-input
+          class="excludeFilter"
+          [placeholder]="lang.filter"
+          [ngModel]="excludeFilterValue"
+          (ngModelChange)="setExcludeSearchFilter($event)"
+        ></ng-text-input>
       </div>
     </div>
     <div class="currentExcludes">
-      <ng-container *ngFor="let steamDir of previewData | keys">
-        <ng-container *ngFor="let steamUser of previewData[steamDir] | keys">
-          <ng-container
-            *ngFor="
-              let currentExclude of previewData[steamDir][steamUser].excluded
-            "
-          >
-            <div
-              class="currentExclude"
-              [title]="currentExclude.filePath"
-              (click)="
-                excludePutBacks[currentExclude.exclusionId] =
-                  !excludePutBacks[currentExclude.exclusionId]
-              "
-              [class.isPutBack]="excludePutBacks[currentExclude.exclusionId]"
-            >
-              {{ currentExclude.title }}
-            </div>
-          </ng-container>
-        </ng-container>
-      </ng-container>
+      <div
+        class="currentExclude"
+        *ngFor="let currentExclude of filteredExcludes"
+        [title]="currentExclude.filePath"
+        (click)="
+          excludePutBacks[currentExclude.exclusionId] =
+            !excludePutBacks[currentExclude.exclusionId]
+        "
+        [class.isPutBack]="excludePutBacks[currentExclude.exclusionId]"
+      >
+        {{ currentExclude.title }}
+      </div>
     </div>
   </div>
   <div class="upper detailsUpper" *ngIf="showDetails">

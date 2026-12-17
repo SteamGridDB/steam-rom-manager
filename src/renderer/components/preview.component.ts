@@ -18,6 +18,7 @@ import {
   PreviewData,
   PreviewDataApp,
   PreviewDataApps,
+  PreviewDataUser,
   PreviewVariables,
   AppSettings,
   ImageContent,
@@ -120,6 +121,8 @@ export class PreviewComponent implements OnDestroy {
   excludedAppIds: SteamList<{ [appId: string]: boolean }> = {};
   excludePutBacks: { [exclusionId: string]: boolean } = {};
   exclusionCount: number = 0;
+  excludeFilterValue: string = "";
+  filteredExcludes: PreviewDataUser["excluded"] = [];
 
   constructor(
     private previewService: PreviewService,
@@ -263,6 +266,28 @@ export class PreviewComponent implements OnDestroy {
     this.changeDetectionRef.detectChanges();
   }
 
+  setExcludeSearchFilter(searchFilter: string) {
+    this.excludeFilterValue = searchFilter ?? "";
+    this.updateFilteredExcludes();
+    this.changeDetectionRef.detectChanges();
+  }
+
+  private updateFilteredExcludes() {
+    const query = (this.excludeFilterValue ?? "").trim().toLowerCase();
+    const filtered: PreviewDataUser["excluded"] = [];
+    for (const steamDir in this.previewData) {
+      for (const steamUser in this.previewData[steamDir]) {
+        for (const exclusion of this.previewData[steamDir][steamUser]
+          .excluded) {
+          if (!query || exclusion.title.toLowerCase().includes(query)) {
+            filtered.push(exclusion);
+          }
+        }
+      }
+    }
+    this.filteredExcludes = filtered;
+  }
+
   ngAfterContentInit() {
     this.setImageSize(this.appSettings.previewSettings.imageZoomPercentage);
     this.setImageBoxSizes();
@@ -283,6 +308,9 @@ export class PreviewComponent implements OnDestroy {
           this.setParserFilter(
             this.parserFilter.filter((p) => this.allParsers.includes(p)),
           );
+          if (this.showExcludes) {
+            this.updateFilteredExcludes();
+          }
           this.changeDetectionRef.detectChanges();
         }, 50),
       ),
@@ -1031,6 +1059,8 @@ export class PreviewComponent implements OnDestroy {
       RendererStyleFlags2.DashCase,
     );
     this.showExcludes = true;
+    this.excludeFilterValue = "";
+    this.excludePutBacks = {};
     for (const steamDir in this.previewData) {
       for (const steamUser in this.previewData[steamDir]) {
         for (const exclusion of this.previewData[steamDir][steamUser]
@@ -1039,6 +1069,8 @@ export class PreviewComponent implements OnDestroy {
         }
       }
     }
+    this.updateFilteredExcludes();
+    this.changeDetectionRef.detectChanges();
   }
 
   cancelExcludes() {
@@ -1051,6 +1083,9 @@ export class PreviewComponent implements OnDestroy {
     );
     this.excludedAppIds = {};
     this.exclusionCount = 0;
+    this.excludeFilterValue = "";
+    this.filteredExcludes = [];
+    this.changeDetectionRef.detectChanges();
   }
 
   // Excludes the marked games (by app id; any changes saved for them stay,
@@ -1091,8 +1126,14 @@ export class PreviewComponent implements OnDestroy {
   }
 
   putBackSetAll(putBack: boolean) {
-    for (const putBackKey in this.excludePutBacks) {
-      this.excludePutBacks[putBackKey] = putBack;
+    if ((this.excludeFilterValue ?? "").trim()) {
+      for (const exclusion of this.filteredExcludes) {
+        this.excludePutBacks[exclusion.exclusionId] = putBack;
+      }
+    } else {
+      for (const putBackKey in this.excludePutBacks) {
+        this.excludePutBacks[putBackKey] = putBack;
+      }
     }
     this.changeDetectionRef.detectChanges();
   }
