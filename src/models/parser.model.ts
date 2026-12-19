@@ -31,6 +31,7 @@ export type TitleModifiers = Record<TitleModifierKey, string | null>;
 
 
 export interface ParsedUserConfigurationFile {
+  gogId?: string;
   executableLocation: string;
   modifiedExecutableLocation: string;
   startInDirectory: string;
@@ -108,7 +109,7 @@ export interface ParserInputField {
 export interface ParsedSuccess {
   extractedTitle: string;
   filePath?: string; // Used by ROM parsers, and platform parsers in executable mode
-  extractedAppId?: string; // Used by artwork only parsers
+  extractedAppId?: string; // Used by artwork only parsers and GOG Galaxy
   launchOptions?: string; // Used by platform parsers in launcher mode
   fileLaunchOptions?: string; // Used by platform parsers executable mode
   startInDirectory?: string; //Used by manual parsers and parsers whose apps start in a different directory than the executable,
@@ -124,6 +125,7 @@ export interface ParsedData {
 }
 
 export interface ParserVariableData {
+  gogId?: string;
   configTitle: string;
   executableLocation: string;
   startInDirectory: string;
@@ -155,6 +157,7 @@ const parserVariables = StringLiteralArray([
   "FUZZYTITLE",
   "FINALTITLE",
   "PARSERTITLE",
+  "GOGID",
 ]);
 const environmentVariables = StringLiteralArray([
   "/",

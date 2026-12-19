@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Added
+
+- GOG Galaxy parsers can use `${GOGID}` in local artwork paths to match images by product ID.
+
 ## 2.5.29
 
 ### Fixed
