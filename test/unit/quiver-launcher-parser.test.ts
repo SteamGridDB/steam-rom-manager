@@ -128,6 +128,59 @@ describe("Quiver Launcher 4 parser", () => {
   });
 });
 
+describe("Quiver Launcher 4.3 portable relative paths", () => {
+  const quiver = path.join(root, "q43");
+  const data = path.join(quiver, "data");
+  const apps = path.join(quiver, "Apps");
+  const tools = path.join(quiver, "tools");
+  const kept = path.join(root, "kept43", "Wine");
+  writeFiles(quiver, ["QuiverLauncher.exe", "portable.txt"]);
+  writeFiles(apps, ["SM64/game.exe", "Zelda/zelda64.exe"]);
+  writeFiles(tools, ["wine.sh"]);
+  writeFiles(kept, ["ext_game.exe"]);
+  // Quiver 4.3 writes paths inside the Quiver folder relative to it.
+  writeJson(path.join(data, "apps-folder.json"), { path: "./Apps" });
+  writeJson(path.join(data, "installs.json"), {
+    a1: { folder: "SM64", executables: [] },
+    a2: { dir: "./Apps/Zelda", executables: [] },
+    a3: {
+      dir: kept,
+      executables: [],
+      launch: { executable: "./tools/wine.sh" },
+    },
+    a4: { folder: "SM64", executables: [], program: "./tools/wine.sh" },
+  });
+  writeJson(path.join(data, "catalog.json"), {
+    a1: { id: "a1", name: "Super Mario 64", projectName: "SM64" },
+    a2: { id: "a2", name: "Zelda 64 Recomp", projectName: "Zelda64Recomp" },
+    a3: { id: "a3", name: "Wine Game", projectName: "Wine" },
+    a4: { id: "a4", name: "Installed Game", projectName: "Inst" },
+  });
+
+  it("resolves 4.3's portable-relative paths against the Quiver folder", async () => {
+    const { success, failed } = await parse(quiver);
+    expect(failed).toEqual([]);
+    expect(success).toEqual([
+      {
+        extractedTitle: "Super Mario 64",
+        filePath: path.join(apps, "SM64", "game.exe"),
+      },
+      {
+        extractedTitle: "Zelda 64 Recomp",
+        filePath: path.join(apps, "Zelda", "zelda64.exe"),
+      },
+      {
+        extractedTitle: "Wine Game",
+        filePath: path.join(tools, "wine.sh"),
+      },
+      {
+        extractedTitle: "Installed Game",
+        filePath: path.join(tools, "wine.sh"),
+      },
+    ]);
+  });
+});
+
 describe("Quiver Launcher 3 parser", () => {
   const quiver = path.join(root, "q3");
   writeFiles(path.join(quiver, "Games", "A"), ["a.exe"]);

@@ -60,7 +60,12 @@ export class QuiverLauncherParser implements GenericParser {
         const quiver4 = this.findQuiver4(quiverDir);
         if (quiver4) {
           resolve(
-            await this.parseQuiver4(quiver4.exe, quiver4.dataDir, launcherMode),
+            await this.parseQuiver4(
+              quiver4.exe,
+              quiver4.dataDir,
+              launcherMode,
+              quiver4.portable,
+            ),
           );
         } else if (!fs.existsSync(path.join(quiverDir, "apps.json"))) {
           reject(this.lang.errors.quiverLauncherNotFound);
@@ -93,7 +98,7 @@ export class QuiverLauncherParser implements GenericParser {
       fs.existsSync(exe) &&
       fs.existsSync(path.join(dataDir, "installs.json"))
     ) {
-      return { exe, dataDir };
+      return { exe, dataDir, portable };
     }
   }
 
@@ -101,6 +106,7 @@ export class QuiverLauncherParser implements GenericParser {
     quiverExe: string,
     dataDir: string,
     launcherMode: boolean,
+    portable: boolean,
   ): Promise<ParsedData> {
     const parsedData: ParsedData = {
       executableLocation: quiverExe,
@@ -114,11 +120,14 @@ export class QuiverLauncherParser implements GenericParser {
     const installs: Record<string, any> = read("installs.json", {});
     const catalog: Record<string, any> = read("catalog.json", {});
     const library: any[] = read("library.json", []);
+    // Quiver 4.3 writes paths inside a portable copy relative to its folder
+    // ("./Apps/SM64"), so resolve them against it the way Quiver does on read.
+    const root = portable ? path.resolve(dataDir, "..") : undefined;
     const pickedAppsDir: string | undefined = read("apps-folder.json", {}).path;
-    const appsDir =
-      pickedAppsDir && path.isAbsolute(pickedAppsDir)
-        ? pickedAppsDir
-        : path.join(dataDir, "apps");
+    const appsDir = pickedAppsDir
+      ? path.resolve(root ?? dataDir, pickedAppsDir)
+      : path.join(dataDir, "apps");
+    const installBase = root ?? appsDir;
     for (const [id, install] of Object.entries(installs)) {
       const entry = catalog[id];
       const item = library.find((libraryItem) => libraryItem.id === id);
@@ -127,15 +136,20 @@ export class QuiverLauncherParser implements GenericParser {
         item?.custom?.name ||
         item?.local?.name ||
         entry?.projectName;
-      await this.addApp(parsedData, {
-        title,
-        dir:
-          install.dir || (install.folder && path.join(appsDir, install.folder)),
-        identities: [install.folder, entry?.projectName, title],
-        chosen: [install.launch?.executable, install.program],
-        patterns: install.executables ?? [],
-        launchOptions: launcherMode ? `--launch "${id}"` : undefined,
-      });
+      await this.addApp(
+        parsedData,
+        {
+          title,
+          dir: install.dir
+            ? path.resolve(installBase, install.dir)
+            : install.folder && path.join(appsDir, install.folder),
+          identities: [install.folder, entry?.projectName, title],
+          chosen: [install.launch?.executable, install.program],
+          patterns: install.executables ?? [],
+          launchOptions: launcherMode ? `--launch "${id}"` : undefined,
+        },
+        root,
+      );
     }
     return parsedData;
   }
@@ -170,7 +184,11 @@ export class QuiverLauncherParser implements GenericParser {
     return parsedData;
   }
 
-  private async addApp(parsedData: ParsedData, app: QuiverApp) {
+  private async addApp(
+    parsedData: ParsedData,
+    app: QuiverApp,
+    portableRoot?: string,
+  ) {
     const { title, dir } = app;
     if (!title || !dir) {
       parsedData.failed.push(
@@ -192,6 +210,7 @@ export class QuiverLauncherParser implements GenericParser {
         dir,
         app.chosen ?? [],
         app.patterns ?? [],
+        portableRoot,
       );
       const chosen =
         executables.length === 1
@@ -253,17 +272,20 @@ export class QuiverLauncherParser implements GenericParser {
     appDir: string,
     chosen: (string | undefined)[],
     patterns: string[],
+    portableRoot?: string,
   ): Promise<string[]> {
     const selectedFile = path.join(appDir, "selected_executable.txt");
     const saved = fs.existsSync(selectedFile)
       ? [...chosen, fs.readFileSync(selectedFile, "utf8").trim()]
       : chosen;
     for (const file of saved) {
-      const selected = file && path.resolve(appDir, file);
-      if (
-        selected &&
-        fs.statSync(selected, { throwIfNoEntry: false })?.isFile()
-      ) {
+      if (!file) continue;
+      // Quiver 4.3's portable-relative choices name a file inside the Quiver
+      // folder ("./tools/wine"); plain names stay relative to the app folder.
+      const base =
+        portableRoot && /^\.\.?(\\|\/|$)/.test(file) ? portableRoot : appDir;
+      const selected = path.resolve(base, file);
+      if (fs.statSync(selected, { throwIfNoEntry: false })?.isFile()) {
         return [selected];
       }
     }
