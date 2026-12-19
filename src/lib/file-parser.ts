@@ -628,6 +628,10 @@ export class FileParser {
             onlineImageQueries: undefined,
           };
 
+          if (config.parserType === "GOG Galaxy") {
+            newFile.gogId = parsedData.success[i].extractedAppId;
+          }
+
           // In setting the modified title any of the previous titles can be used (extracted, postshortcut, postcv, postfuzzy)
           let variableData = this.makeVariableData(
             config,
@@ -1370,8 +1374,13 @@ export class FileParser {
         );
         const cwd = config.romDirectory;
         // this is hacky af, figure out a better way to do escaping for glob
+        let missingGogId = false;
         const parsedGlob = vParser.setInput(fieldValue).parse()
           ? vParser.replaceVariables((variable) => {
+              if (variable.toUpperCase() === "GOGID" && !variableData.gogId) {
+                missingGogId = true;
+                return "";
+              }
               return escape(
                 this.getVariable(
                   variable as AllVariables,
@@ -1380,6 +1389,7 @@ export class FileParser {
               );
             })
           : "";
+        if (missingGogId) continue;
         const swapString = "$:$:$";
         let replacedGlob = path.resolve(
           cwd,
@@ -1588,6 +1598,9 @@ export class FileParser {
             ? variableData.filePath
             : unavailable;
         break;
+      case "GOGID":
+        output = variableData.gogId || "";
+        break;
       case "TITLE":
         output = variableData.titles["extracted"];
         break;
@@ -1662,6 +1675,7 @@ export class FileParser {
       startInDirectory: file.startInDirectory,
       steamDirectory: config.steamDirectory,
       filePath: file.filePath,
+      gogId: file.gogId,
       titles: titles,
       romDirectory: config.romDirectory,
       steamDirectoryGlobal: settings.environmentVariables.steamDirectory,
