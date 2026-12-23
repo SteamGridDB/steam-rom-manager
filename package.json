@@ -172,7 +172,7 @@
     "html-webpack-plugin": "^5.6.0",
     "mini-css-extract-plugin": "^2.9.1",
     "node-abi": "^3.67.0",
-    "npm-check-updates": "^17.1.1",
+    "npm-check-updates": "^23.1.0",
     "postcss": "^8.5.23",
     "postcss-loader": "^8.1.1",
     "postject": "1.0.0-alpha.6",
