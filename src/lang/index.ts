@@ -155,6 +155,15 @@ export function markdownFor(load: (file: string) => string) {
         input: [load("quiver-launcher-parser-input.md")],
       },
     },
+    recompLauncherParser: {
+      docs__md: {
+        self: [
+          load("recomp-launcher-parser.md"),
+          load("recomp-launcher-parser-input.md"),
+        ],
+        input: [load("recomp-launcher-parser-input.md")],
+      },
+    },
     epicParser: {
       docs__md: {
         self: [load("epic-parser.md"), load("epic-parser-input.md")],

@@ -234,6 +234,23 @@
       "quiverLauncherAppsJsonNotFound": "> Could not find apps.json in the provided directory. Select the Quiver Launcher folder that contains apps.json (not its \"current\" subfolder)."
     }
   },
+  "recompLauncherParser": {
+    "dirInputTitle": "RecompLauncher Directory",
+    "dirInputPlaceholder": {
+      "Windows_NT": "C:\\path\\to\\RecompLauncher\\",
+      "Darwin": "/path/to/RecompLauncher/",
+      "Linux": "/path/to/RecompLauncher/"
+    },
+    "launcherModeInputTitle": "Launch games through RecompLauncher for cloud saves",
+    "titleSuffixInputTitle": "Add the recomp's name to the game's title",
+    "errors": {
+      "fatalError__i": "> RecompLauncher parser failed with fatal error:\n ${error}",
+      "recompLauncherNotCompatible": "> RecompLauncher parser is only available on Windows.",
+      "recompLauncherDirRequired": "> RecompLauncher Directory cannot be empty.",
+      "recompLauncherNotFound": "> Could not find a RecompLauncher library in the provided directory. Select the folder that contains recomplauncher.exe (RecompLauncher, installed or portable), or RecompLauncher's data folder containing library.json.",
+      "recompLauncherModeNeedsFolder": "> Launching games through RecompLauncher needs RecompLauncher's own folder: select the folder that contains recomplauncher.exe (or the portable folder), not its data folder."
+    }
+  },
   "epicParser": {
     "manifestsInputTitle": "Epic Manifests Directory Override",
     "manifestsInputPlaceholder": {

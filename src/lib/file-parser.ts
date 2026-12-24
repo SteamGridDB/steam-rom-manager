@@ -559,6 +559,7 @@ export class FileParser {
           config.parserInputs.uplayLauncherMode ||
           config.parserInputs.UWPLauncherMode ||
           config.parserInputs.eaLauncherMode ||
+          config.parserInputs.recompLauncherMode ||
           config.parserType === "Battle.net"
         );
         for (let i = 0; i < parsedData.success.length; i++) {

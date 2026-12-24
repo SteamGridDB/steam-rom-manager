@@ -36,6 +36,11 @@ export const availableParserInputs: Record<ParserType, string[]> = {
   "Non-SRM Shortcuts": [],
   "GitHub Launcher": ["githubLauncherDir"],
   "Quiver Launcher": ["quiverLauncherDir"],
+  RecompLauncher: [
+    "recompLauncherDir",
+    "recompLauncherMode",
+    "recompLauncherTitleSuffix",
+  ],
 };
 export const availableParserInputsInfo: Record<
   ParserType,
@@ -90,6 +95,11 @@ export const availableParserInputsInfo: Record<
   "Non-SRM Shortcuts": {},
   "GitHub Launcher": { githubLauncherDir: { inputType: "dir" } },
   "Quiver Launcher": { quiverLauncherDir: { inputType: "dir" } },
+  RecompLauncher: {
+    recompLauncherDir: { inputType: "dir" },
+    recompLauncherMode: { inputType: "toggle" },
+    recompLauncherTitleSuffix: { inputType: "toggle" },
+  },
 };
 
 export const availableParsers: ParserType[] = Object.keys(
@@ -112,6 +122,7 @@ export const superTypes: Record<SuperType, ParserType[]> = {
     "Battle.net",
     "GitHub Launcher",
     "Quiver Launcher",
+    "RecompLauncher",
   ],
 };
 
