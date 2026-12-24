@@ -258,6 +258,56 @@ describe("RecompLauncher game titles", () => {
     ]);
   });
 
+  it("tells apart games of the same title in launcher mode", async () => {
+    // Steam app ids come from the launcher's executable and the title.
+    const { success } = await parse(recomp, { recompLauncherMode: true });
+    expect(success.map((game) => game.extractedTitle)).toEqual([
+      "The Legend of Zelda: Ocarina of Time (Rekarina)",
+      "Earthworm Jim HD",
+      "No Catalog Entry",
+      "The Legend of Zelda: Ocarina of Time (Longshot)",
+      "Super Mario 64",
+    ]);
+  });
+
+  it("falls back to the id when the projects share their name too", async () => {
+    const dir = path.join(root, "samename");
+    writeFiles(dir, ["recomplauncher.exe", "portable.txt"]);
+    writeJson(path.join(dir, "data", "library.json"), {
+      installed: {
+        a: { name: "Port", game: "Game", path: gameDir },
+        b: { name: "Port", game: "Game", path: gameDir },
+      },
+    });
+    for (const recompLauncherTitleSuffix of [false, true]) {
+      const { success } = await parse(dir, {
+        recompLauncherMode: true,
+        recompLauncherTitleSuffix,
+      });
+      expect(success.map((game) => game.extractedTitle)).toEqual([
+        "Game (Port) (a)",
+        "Game (Port) (b)",
+      ]);
+    }
+  });
+
+  it("keeps the names the player gave in RecompLauncher", async () => {
+    const dir = path.join(root, "renamed");
+    writeFiles(dir, ["recomplauncher.exe", "portable.txt"]);
+    writeJson(path.join(dir, "data", "library.json"), {
+      installed: {
+        a: { name: "Port", game: "Game", path: gameDir },
+        b: { name: "Alt", game: "Other Game", path: gameDir },
+      },
+      settings: { ui: { names: { a: "My Game", b: " " } } },
+    });
+    const { success } = await parse(dir, { recompLauncherTitleSuffix: true });
+    expect(success.map((game) => game.extractedTitle)).toEqual([
+      "My Game",
+      "Other Game (Alt)",
+    ]);
+  });
+
   it("adds the project's name when the suffix is enabled", async () => {
     const { success } = await parse(recomp, {
       recompLauncherTitleSuffix: true,

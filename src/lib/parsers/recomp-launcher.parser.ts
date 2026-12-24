@@ -4,6 +4,8 @@ import * as fs from "fs-extra";
 import * as os from "os";
 import * as path from "path";
 import { glob } from "glob";
+import { distinguishTitles } from "../helpers/launcher/distinguish-titles";
+import { guessExecutable } from "../helpers/launcher/guess-executable";
 interface RecompGame {
   title?: string;
   dir?: string;
@@ -75,15 +77,23 @@ export class RecompLauncherParser implements GenericParser {
         const installed: Record<string, any> = library.installed ?? {};
         const catalog = this.readCatalog(found.dataDir);
         const titleSuffix = !!inputs.recompLauncherTitleSuffix;
+        // The names the player gave their games in RecompLauncher (Rename).
+        const renamed = library.settings?.ui?.names ?? {};
+        const suffixes: { [launchOptions: string]: string[] } = {};
         for (const [id, game] of Object.entries(installed)) {
+          const launchOptions = `--play ${id}`;
+          suffixes[launchOptions] = [game.name, id];
           await this.addGame(parsedData, {
-            title: this.gameTitle(game, catalog[id], titleSuffix),
+            title:
+              (typeof renamed[id] === "string" && renamed[id].trim()) ||
+              this.gameTitle(game, catalog[id], titleSuffix),
             dir: game.path,
             identities: [game.name, game.repo?.split("/").pop()],
             chosen: game.exe,
-            launchOptions: launcherMode ? `--play ${id}` : undefined,
+            launchOptions: launcherMode ? launchOptions : undefined,
           });
         }
+        distinguishTitles(parsedData.success, suffixes);
         resolve(parsedData);
       } catch (err) {
         reject(this.lang.errors.fatalError__i.interpolate({ error: err }));
@@ -200,7 +210,7 @@ export class RecompLauncherParser implements GenericParser {
       const chosen =
         executables.length === 1
           ? executables[0]
-          : this.guessExecutable(executables, game.identities);
+          : guessExecutable(executables, game.identities);
       if (chosen) {
         parsedData.success.push({ extractedTitle: title, filePath: chosen });
       } else if (executables.length === 0) {
@@ -211,41 +221,6 @@ export class RecompLauncherParser implements GenericParser {
         );
       }
     }
-  }
-  // Same guess as Quiver Launcher's parser: drop obvious helpers/installers
-  // and pick the candidate named after the game (e.g. sm64.exe over
-  // crashpad_handler.exe). Returns undefined when there is no confident pick.
-  private guessExecutable(
-    executables: string[],
-    identities: (string | undefined)[],
-  ): string | undefined {
-    const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-    const stem = (file: string) =>
-      normalize(path.basename(file, path.extname(file)));
-    const helper =
-      /crash|unins|setup|install|redist|elevate|update|settings|config|extract|helper/;
-    const candidates = executables.filter(
-      (file) => !helper.test(path.basename(file).toLowerCase()),
-    );
-    if (candidates.length === 1) {
-      return candidates[0];
-    }
-    const ids = identities
-      .filter((id) => !!id)
-      .map(normalize)
-      .filter((id) => id.length >= 3);
-    const matches = candidates.filter((file) => {
-      const name = stem(file);
-      return (
-        name.length >= 3 &&
-        ids.some((id) => id.includes(name) || name.includes(id))
-      );
-    });
-    // Prefer real executables over .bat/.cmd scripts, keeping the order.
-    return (
-      matches.find((file) => path.extname(file).toLowerCase() === ".exe") ??
-      matches[0]
-    );
   }
   // RecompLauncher's recorded executable first (Set Game Executable, or what
   // its setup left), then the folder's own programs, top level, then recursive.
