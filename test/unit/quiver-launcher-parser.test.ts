@@ -128,6 +128,47 @@ describe("Quiver Launcher 4 parser", () => {
   });
 });
 
+describe("Quiver Launcher 4 titles", () => {
+  const quiver = path.join(root, "titles");
+  const data = path.join(quiver, "data");
+  writeFiles(quiver, ["QuiverLauncher.exe", "portable.txt"]);
+  writeFiles(path.join(data, "apps"), ["A/a.exe", "B/b.exe", "C/c.exe"]);
+  writeJson(path.join(data, "installs.json"), {
+    a: { folder: "A" },
+    b: { folder: "B" },
+    c: { folder: "C" },
+  });
+  writeJson(path.join(data, "catalog.json"), {
+    a: { id: "a", name: "Ocarina of Time", projectName: "Port A" },
+    b: { id: "b", name: "Ocarina of Time", projectName: "Port B" },
+    c: { id: "c", name: "Star Fox 64", projectName: "Starship" },
+  });
+  writeJson(path.join(data, "library.json"), [
+    { id: "a" },
+    { id: "b" },
+    { id: "c", overrides: { name: "My Star Fox" } },
+  ]);
+
+  it("uses the player's names, then the catalog's", async () => {
+    const { success } = await parse(quiver);
+    expect(success.map((app) => app.extractedTitle)).toEqual([
+      "Ocarina of Time",
+      "Ocarina of Time",
+      "My Star Fox",
+    ]);
+  });
+
+  it("tells apart apps of the same title in launcher mode", async () => {
+    // Steam app ids come from Quiver's executable and the title.
+    const { success } = await parse(quiver, { quiverLauncherMode: true });
+    expect(success.map((app) => app.extractedTitle)).toEqual([
+      "Ocarina of Time (Port A)",
+      "Ocarina of Time (Port B)",
+      "My Star Fox",
+    ]);
+  });
+});
+
 describe("Quiver Launcher 4.3 portable relative paths", () => {
   const quiver = path.join(root, "q43");
   const data = path.join(quiver, "data");

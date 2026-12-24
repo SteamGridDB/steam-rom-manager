@@ -12,6 +12,6 @@ If the folder has both Quiver Launcher 4 and an old Quiver Launcher 3 library, Q
 
 ## Launch apps through Quiver Launcher 4 `[Recommended for Quiver Launcher 4]`
 
-Quiver Launcher 4 only. When enabled, shortcuts start Quiver Launcher with `--launch <app>`, as Quiver Launcher's own Steam shortcuts do: Quiver Launcher syncs the app's cloud saves, starts the executable you chose in Quiver Launcher with your launch options, and sends the saves back when the game closes. Steam's overlay, controller settings and Stop button still work.
+Quiver Launcher 4 only. When enabled, shortcuts start Quiver Launcher with `--launch <app>`, as Quiver Launcher's own Steam shortcuts do: Quiver Launcher syncs the app's cloud saves, starts the executable you chose in Quiver Launcher with your launch options, and sends the saves back when the game closes. Steam's overlay, controller settings and Stop button still work. Apps that would share a title get their project's name in parentheses, as Steam needs distinct titles there.
 
 When disabled, shortcuts start the app's executable directly, without cloud saves or Quiver Launcher's launch options.

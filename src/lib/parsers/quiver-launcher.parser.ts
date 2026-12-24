@@ -4,6 +4,8 @@ import * as fs from "fs-extra";
 import * as os from "os";
 import * as path from "path";
 import { glob } from "glob";
+import { distinguishTitles } from "../helpers/launcher/distinguish-titles";
+import { guessExecutable } from "../helpers/launcher/guess-executable";
 
 interface QuiverApp {
   title?: string;
@@ -128,14 +130,18 @@ export class QuiverLauncherParser implements GenericParser {
       ? path.resolve(root ?? dataDir, pickedAppsDir)
       : path.join(dataDir, "apps");
     const installBase = root ?? appsDir;
+    const suffixes: { [launchOptions: string]: string[] } = {};
     for (const [id, install] of Object.entries(installs)) {
       const entry = catalog[id];
       const item = library.find((libraryItem) => libraryItem.id === id);
       const title: string | undefined =
+        item?.overrides?.name?.trim() || // Renamed by the player.
         entry?.name ||
         item?.custom?.name ||
         item?.local?.name ||
         entry?.projectName;
+      const launchOptions = `--launch "${id}"`;
+      suffixes[launchOptions] = [entry?.projectName, id];
       await this.addApp(
         parsedData,
         {
@@ -143,14 +149,15 @@ export class QuiverLauncherParser implements GenericParser {
           dir: install.dir
             ? path.resolve(installBase, install.dir)
             : install.folder && path.join(appsDir, install.folder),
-          identities: [install.folder, entry?.projectName, title],
+          identities: [install.folder, entry?.projectName, entry?.name, title],
           chosen: [install.launch?.executable, install.program],
           patterns: install.executables ?? [],
-          launchOptions: launcherMode ? `--launch "${id}"` : undefined,
+          launchOptions: launcherMode ? launchOptions : undefined,
         },
         root,
       );
     }
+    distinguishTitles(parsedData.success, suffixes);
     return parsedData;
   }
 
@@ -215,7 +222,7 @@ export class QuiverLauncherParser implements GenericParser {
       const chosen =
         executables.length === 1
           ? executables[0]
-          : this.guessExecutable(executables, app.identities);
+          : guessExecutable(executables, app.identities);
       if (chosen) {
         parsedData.success.push({ extractedTitle: title, filePath: chosen });
       } else if (executables.length === 0) {
@@ -226,43 +233,6 @@ export class QuiverLauncherParser implements GenericParser {
         );
       }
     }
-  }
-
-  // Quiver asks the user when there are several candidates and no saved
-  // choice. Rather than skip the app, drop obvious helpers/installers and pick
-  // the candidate named after the app (e.g. dusklight.exe over
-  // crashpad_handler.exe). Returns undefined when there is no confident pick.
-  private guessExecutable(
-    executables: string[],
-    identities: (string | undefined)[],
-  ): string | undefined {
-    const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-    const stem = (file: string) =>
-      normalize(path.basename(file, path.extname(file)));
-    const helper =
-      /crash|unins|setup|install|redist|elevate|update|settings|config|extract|helper/;
-    const candidates = executables.filter(
-      (file) => !helper.test(path.basename(file).toLowerCase()),
-    );
-    if (candidates.length === 1) {
-      return candidates[0];
-    }
-    const ids = identities
-      .filter((id) => !!id)
-      .map(normalize)
-      .filter((id) => id.length >= 3);
-    const matches = candidates.filter((file) => {
-      const name = stem(file);
-      return (
-        name.length >= 3 &&
-        ids.some((id) => id.includes(name) || name.includes(id))
-      );
-    });
-    // Prefer real executables over .bat/.cmd scripts, keeping Quiver's order.
-    return (
-      matches.find((file) => path.extname(file).toLowerCase() === ".exe") ??
-      matches[0]
-    );
   }
 
   // Saved choices first (Quiver 4's Launch options or local program, then
