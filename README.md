@@ -1,59 +1,59 @@
 # Star Tracker Report
 
-**2026-12-24** | Total: **2659 stars** | Change: **+1**
+**2026-12-25** | Total: **2662 stars** | Change: **+3**
 
-> Compared to snapshot from 2026-12-23
+> Compared to snapshot from 2026-12-24
 
 ## 📈 Star Trend
 
-![Star history from 2026-11-03 to 2026-12-24: 2614 to 2659 stars](./charts/star-history.svg)
+![Star history from 2026-11-04 to 2026-12-25: 2614 to 2662 stars](./charts/star-history.svg)
 
 ### By Repository
 
-![Stars per repository on 2026-12-24: SteamGridDB/steam-rom-manager with 2648 stars, cbartondock/node-binary-vdf with 3 stars, cbartondock/PortableEnv with 2 stars, cbartondock/Windwaker with 2 stars, cbartondock/chaos with 1 stars, cbartondock/riemann-sphere with 1 stars, cbartondock/tak-concept-art with 1 stars, stephan-x-liu/sublimechat with 1 stars, cbartondock/academicpages.github.io with 0 stars, cbartondock/discordBadge with 0 stars](./charts/comparison.svg)
+![Stars per repository on 2026-12-25: SteamGridDB/steam-rom-manager with 2651 stars, cbartondock/node-binary-vdf with 3 stars, cbartondock/PortableEnv with 2 stars, cbartondock/Windwaker with 2 stars, cbartondock/chaos with 1 stars, cbartondock/riemann-sphere with 1 stars, cbartondock/tak-concept-art with 1 stars, stephan-x-liu/sublimechat with 1 stars, cbartondock/academicpages.github.io with 0 stars, cbartondock/discordBadge with 0 stars](./charts/comparison.svg)
 
 <details>
 <summary>Individual Repository Charts</summary>
 
-#### SteamGridDB/steam-rom-manager: 2648 ★ (+1)
+#### SteamGridDB/steam-rom-manager: 2651 ★ (+3)
 
-![Star history of SteamGridDB/steam-rom-manager from 2026-11-03 to 2026-12-24: 2603 to 2648 stars](./charts/SteamGridDB-steam-rom-manager.svg)
+![Star history of SteamGridDB/steam-rom-manager from 2026-11-04 to 2026-12-25: 2603 to 2651 stars](./charts/SteamGridDB-steam-rom-manager.svg)
 
 #### cbartondock/node-binary-vdf: 3 ★ (0)
 
-![Star history of cbartondock/node-binary-vdf from 2026-11-03 to 2026-12-24: 3 to 3 stars](./charts/cbartondock-node-binary-vdf.svg)
+![Star history of cbartondock/node-binary-vdf from 2026-11-04 to 2026-12-25: 3 to 3 stars](./charts/cbartondock-node-binary-vdf.svg)
 
 #### cbartondock/PortableEnv: 2 ★ (0)
 
-![Star history of cbartondock/PortableEnv from 2026-11-03 to 2026-12-24: 2 to 2 stars](./charts/cbartondock-PortableEnv.svg)
+![Star history of cbartondock/PortableEnv from 2026-11-04 to 2026-12-25: 2 to 2 stars](./charts/cbartondock-PortableEnv.svg)
 
 #### cbartondock/Windwaker: 2 ★ (0)
 
-![Star history of cbartondock/Windwaker from 2026-11-03 to 2026-12-24: 2 to 2 stars](./charts/cbartondock-Windwaker.svg)
+![Star history of cbartondock/Windwaker from 2026-11-04 to 2026-12-25: 2 to 2 stars](./charts/cbartondock-Windwaker.svg)
 
 #### cbartondock/chaos: 1 ★ (0)
 
-![Star history of cbartondock/chaos from 2026-11-03 to 2026-12-24: 1 to 1 stars](./charts/cbartondock-chaos.svg)
+![Star history of cbartondock/chaos from 2026-11-04 to 2026-12-25: 1 to 1 stars](./charts/cbartondock-chaos.svg)
 
 #### cbartondock/riemann-sphere: 1 ★ (0)
 
-![Star history of cbartondock/riemann-sphere from 2026-11-03 to 2026-12-24: 1 to 1 stars](./charts/cbartondock-riemann-sphere.svg)
+![Star history of cbartondock/riemann-sphere from 2026-11-04 to 2026-12-25: 1 to 1 stars](./charts/cbartondock-riemann-sphere.svg)
 
 #### cbartondock/tak-concept-art: 1 ★ (0)
 
-![Star history of cbartondock/tak-concept-art from 2026-11-03 to 2026-12-24: 1 to 1 stars](./charts/cbartondock-tak-concept-art.svg)
+![Star history of cbartondock/tak-concept-art from 2026-11-04 to 2026-12-25: 1 to 1 stars](./charts/cbartondock-tak-concept-art.svg)
 
 #### stephan-x-liu/sublimechat: 1 ★ (0)
 
-![Star history of stephan-x-liu/sublimechat from 2026-11-03 to 2026-12-24: 1 to 1 stars](./charts/stephan-x-liu-sublimechat.svg)
+![Star history of stephan-x-liu/sublimechat from 2026-11-04 to 2026-12-25: 1 to 1 stars](./charts/stephan-x-liu-sublimechat.svg)
 
 #### cbartondock/academicpages.github.io: 0 ★ (0)
 
-![Star history of cbartondock/academicpages.github.io from 2026-11-03 to 2026-12-24: 0 to 0 stars](./charts/cbartondock-academicpages.github.io.svg)
+![Star history of cbartondock/academicpages.github.io from 2026-11-04 to 2026-12-25: 0 to 0 stars](./charts/cbartondock-academicpages.github.io.svg)
 
 #### cbartondock/discordBadge: 0 ★ (0)
 
-![Star history of cbartondock/discordBadge from 2026-11-03 to 2026-12-24: 0 to 0 stars](./charts/cbartondock-discordBadge.svg)
+![Star history of cbartondock/discordBadge from 2026-11-04 to 2026-12-25: 0 to 0 stars](./charts/cbartondock-discordBadge.svg)
 
 </details>
 
@@ -61,7 +61,7 @@
 
 | Repositories | Stars | Change | Trend |
 |:-----------|------:|-------:|:-----:|
-| [SteamGridDB/steam-rom-manager](https://github.com/SteamGridDB/steam-rom-manager) | 2648 | +1 | ⬆️ |
+| [SteamGridDB/steam-rom-manager](https://github.com/SteamGridDB/steam-rom-manager) | 2651 | +3 | ⬆️ |
 | [cbartondock/node-binary-vdf](https://github.com/cbartondock/node-binary-vdf) | 3 | 0 | ➖ |
 | [cbartondock/PortableEnv](https://github.com/cbartondock/PortableEnv) | 2 | 0 | ➖ |
 | [cbartondock/Windwaker](https://github.com/cbartondock/Windwaker) | 2 | 0 | ➖ |
@@ -88,9 +88,9 @@
 
 ## Summary
 
-- **Stars gained:** 1
+- **Stars gained:** 3
 - **Stars lost:** 0
-- **Net change:** +1
+- **Net change:** +3
 
 ## 👤 New Stargazers
 
@@ -102,10 +102,10 @@ No new stargazers since last run
 
 | Method | Week 1 | Week 2 | Week 3 | Week 4 |
 |:---|---:|---:|---:|---:|
-| Linear Regression | 2665 | 2671 | 2678 | 2684 |
-| Weighted Moving Average | 2665 | 2671 | 2678 | 2684 |
+| Linear Regression | 2668 | 2674 | 2681 | 2687 |
+| Weighted Moving Average | 2669 | 2676 | 2682 | 2689 |
 
-![Growth forecast from 2026-12-24 to 2027-01-21: 2659 stars on 2026-12-24, projected to reach 2684 by Linear Regression, 2684 by Weighted Moving Average](./charts/forecast.svg)
+![Growth forecast from 2026-12-25 to 2027-01-22: 2662 stars on 2026-12-25, projected to reach 2687 by Linear Regression, 2689 by Weighted Moving Average](./charts/forecast.svg)
 
 ### By Repository
 
@@ -116,8 +116,8 @@ No new stargazers since last run
 
 | Method | Week 1 | Week 2 | Week 3 | Week 4 |
 |:---|---:|---:|---:|---:|
-| Linear Regression | 2654 | 2660 | 2667 | 2673 |
-| Weighted Moving Average | 2654 | 2660 | 2667 | 2673 |
+| Linear Regression | 2657 | 2663 | 2670 | 2676 |
+| Weighted Moving Average | 2658 | 2665 | 2671 | 2678 |
 
 </details>
 
@@ -230,7 +230,7 @@ No new stargazers since last run
 </details>
 
 ---
-*Generated by [GitHub Star Tracker](https://github.com/fbuireu/github-star-tracker) on 2026-12-24T04:52:41.572Z*
+*Generated by [GitHub Star Tracker](https://github.com/fbuireu/github-star-tracker) on 2026-12-25T04:38:41.397Z*
 <div align="center">
 
 *Made with 🤘 by [Ferran Buireu](https://github.com/fbuireu)*
