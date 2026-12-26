@@ -4,10 +4,10 @@ import * as _ from "lodash";
 import * as fs from "fs-extra";
 import * as genericParser from "@node-steam/vdf";
 import * as path from "path";
-import * as bvdf from "binary-vdf-2";
 import { glob } from "glob";
 import * as steam from "../helpers/steam";
 import { fetchOwnedGames } from "../helpers/steam/owned-games";
+import { AppInfoReadError, readAppInfo } from "../helpers/steam/read-appinfo";
 
 export class SteamParser implements GenericParser {
   private get lang() {
@@ -161,18 +161,23 @@ export class SteamParser implements GenericParser {
         } else {
           // Offline: filter the local appinfo cache down to owned titles using
           // apptickets (installed at least once), honoring Application Types.
-          const appinfo_path = path.normalize(
-            path.join(directories[0], "..", "..", "appcache", "appinfo.vdf"),
+          const appcacheDir = path.normalize(
+            path.join(directories[0], "..", "..", "appcache"),
           );
+          const defaultAppinfoPath = path.join(appcacheDir, "appinfo.vdf");
           let appinfos;
           try {
-            appinfos = await bvdf.readBinaryVDF(
-              fs.createReadStream(appinfo_path),
-            );
+            appinfos = await readAppInfo(appcacheDir);
           } catch (error) {
+            const file =
+              error instanceof AppInfoReadError
+                ? error.file
+                : defaultAppinfoPath;
+            const underlying =
+              error instanceof AppInfoReadError ? error.cause : error;
             throw this.lang.errors.steamChanged__i.interpolate({
-              error,
-              file: appinfo_path,
+              error: underlying,
+              file,
             });
           }
           const localConfigPath = path.join(
