@@ -1,5 +1,5 @@
-#
+# Titolo analizzatore
 
-Title of the parser. Does not have to be unique, but is required.
+Titolo dell'analizzatore. Non deve essere univoco ma è necessario.
 
-This field will not affect what is added to `Steam` in any way.
+Questo campo non affliggerà in nessun modo quel che viene aggiunto in `Steam`.
